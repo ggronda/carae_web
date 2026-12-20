@@ -33,6 +33,7 @@
 4. `npx --yes --package @playwright/cli playwright-cli install-browser chrome-for-testing` descargó la revisión 1259 que esperaba la CLI.
 5. El lanzamiento explícito con `--browser chromium` encontró el ejecutable, pero el sistema no tiene sus bibliotecas compartidas. El paso bloqueado es la ejecución, no la descarga de la CLI o Chromium.
 6. Retest de alternativa (2026-12-20): `command -v chromium chromium-browser google-chrome google-chrome-stable firefox` no encontró navegadores de sistema. El ejecutable cacheado `chromium-1260/chrome-linux64/chrome` también existe, pero `ldd` reporta las mismas 20 bibliotecas ausentes que la revisión 1259. No se repitió el lanzamiento, ya que el cambio de ejecutable no resuelve la causa del fallo.
+7. Retest de distribución serverless (2026-12-20): `npm exec --yes --package=@sparticuz/chromium --package=playwright-core` descargó la herramienta solo a la caché temporal de npm, sin modificar dependencias del repo. Playwright intentó iniciar `/tmp/chromium`, pero el proceso terminó antes de abrir una página con `libnspr4.so: cannot open shared object file`. No se generaron capturas. Esta alternativa también depende de bibliotecas del sistema del app-server.
 
 `ldd` reportó estos nombres exactos como ausentes: `libglib-2.0.so.0`, `libgobject-2.0.so.0`, `libgio-2.0.so.0`, `libnspr4.so`, `libnss3.so`, `libnssutil3.so`, `libsmime3.so`, `libatk-1.0.so.0`, `libatk-bridge-2.0.so.0`, `libcups.so.2`, `libxkbcommon.so.0`, `libasound.so.2`, `libgbm.so.1`, `libcairo.so.2`, `libpango-1.0.so.0`, `libXcomposite.so.1`, `libXdamage.so.1`, `libXfixes.so.3`, `libXrandr.so.2` y `libatspi.so.0`.
 
@@ -50,4 +51,5 @@ El operador debe incorporar al entorno del app-server las dependencias de ejecuc
 
 - [Plan compacto v2 en Linear](https://linear.app/exnaturalist/document/08-plan-compacto-v2-laboratorio-visual-y-18-entregables-dbcffcd99944)
 - [Skill oficial Playwright CLI revisada](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright)
+- [Chromium for serverless platforms](https://github.com/Sparticuz/chromium) (alternativa temporal ensayada; también bloqueada por `libnspr4.so` en el app-server)
 - El repositorio `openai/skills` mostraba aviso deprecado al revisarlo; se conservó una adaptación mínima en `.agents/skills/playwright/` y no se copió la skill completa.
