@@ -25,13 +25,14 @@ Ejecuta comprobaciones pequeñas desde el `app-server` que trabajará en el issu
 - Comprueba HTTP(S) desde el mismo proceso. Distingue acceso a GitHub, descarga de paquetes y acceso a la página objetivo; una ruta que funciona no demuestra que las demás funcionen.
 - Para navegador, usa primero el skill local de Playwright CLI en `.agents/skills/playwright/`. Comprueba que puede iniciar Chromium y cargar la URL real. Si la CLI no alcanza, busca una integración Playwright ya disponible; no añadas un servidor MCP o infraestructura para compensar.
 - Guarda resultados, comandos relevantes, fecha, errores sanitizados y alternativas en `docs/research/` o el workpad. Nunca incluyas secretos, tokens, cookies ni datos privados.
+- Para fallos del runner, consulta `log/symphony.log` desde el checkout de Symphony (`tail -f log/symphony.log`) y busca `issue_identifier=<clave>` o `session_id=<id>`. Los errores anteriores al arranque del logger pueden aparecer en stderr del proceso que lanzó Symphony.
 
 ## Reintentos y bloqueos
 
 - **Agente:** corrige errores locales reproducibles, repite una comprobación después de cambiar su causa y anota el nuevo intento. No repitas la misma operación fallida sin cambiar una condición.
 - **Operador:** solicita una acción concreta cuando falten permisos del sistema, dependencias de Chromium, configuración global de Symphony o acceso que el agente no pueda cambiar. Da el nombre de la dependencia/ajuste, el entorno y la comprobación para reanudar. No uses `sudo`, autoelevación ni cambios globales.
 - **Externo:** ante caída de Linear, GitHub, DNS, CDN o una web de referencia, anota host, hora, comando, síntoma y alternativa segura; reintenta una vez tras un cambio verificable o al reanudar.
-- Registra el impedimento y la acción necesaria en `Blockers` del mismo workpad. Deja el issue activo mientras falte una validación requerida; no declares éxito parcial como terminado.
+- Registra el impedimento, causa, acción necesaria y responsable (`agente`, `operador` o servicio externo) en `Blockers` del mismo workpad. Si necesita una acción del operador o un servicio externo, mueve el issue a `Backlog`; así deja de ocupar ejecución. Cuando se resuelva, el operador lo devuelve a `In Progress` para reanudarlo. Nunca declares éxito parcial como terminado.
 - Si Symphony falla antes de iniciar el agente, consulta sus logs o dashboard por issue/workspace e identifica el primer error. El agente no puede crear o actualizar el workpad si no arrancó o no tiene Linear. Si el operador no expone esos logs, registra esa limitación y pide el fragmento sanitizado y la ruta para reanudar; no crees otro logger.
 
 ## Permisos
