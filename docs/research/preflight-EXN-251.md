@@ -19,6 +19,7 @@
 | Git | Disponible | `git status`, `git branch`, `git log` y el remoto `origin` funcionaron en el workspace. |
 | GitHub CLI | Disponible | `gh version` devolvió `2.46.0`; `gh auth status` confirmó sesión para `ggronda` (la salida del token se redactó y no se guardó). |
 | Red HTTP directa | Parcial | `curl -I -L --max-time 12 https://example.com` terminó con `curl: (35) Recv failure: Connection reset by peer`. Descargas de npm y `cdn.playwright.dev` sí funcionaron; no inferir que todos los hosts sean accesibles. |
+| Hosts de referencias públicas | Disponibles por HTTPS | El 2026-12-20, `curl -sSIL --max-time 12` obtuvo HTTP 200 y TLS válido para `https://www.casangelina.com/`, `https://www.fincaserena.com/` y `https://www.aman.com/`. Solo se solicitaron cabeceras; no se descargó ni inspeccionó contenido. |
 | Playwright CLI | Disponible por npx | `npx --yes --package @playwright/cli playwright-cli --version` devolvió `0.1.27`. No se añadió dependencia al sitio. |
 | Chromium en app-server | No inicia | Se instaló Chromium en la caché del usuario. `playwright-cli open https://example.com --browser chromium` falló al cargar `libglib-2.0.so.0`; `ldd` encontró ausentes bibliotecas GLib/GObject/GIO, NSPR/NSS, ATK, CUPS, XKB, ALSA, GBM, Cairo/Pango y X11. No se generaron capturas ni se inspeccionó DOM/CSS con navegador. |
 | Playwright MCP | No disponible | No aparece en las herramientas MCP de esta sesión. No se instaló un servidor adicional. |
