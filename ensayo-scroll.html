@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ensayo gráfico de tres ritmos de scroll para Villa Carae.">
+  <title>Ensayo de scroll | Villa Carae</title>
+  <style>
+    :root { color-scheme: light; --paper: #efede5; --ink: #26352b; --serif: Georgia, 'Times New Roman', serif; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, sans-serif; }
+    header { display:flex; justify-content:space-between; align-items:center; padding: 1.15rem 5vw; border-bottom:1px solid #26352b33; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; }
+    header a { color:inherit; text-decoration:none; }
+    main { overflow:hidden; }
+    .intro { min-height:74vh; display:grid; align-content:center; padding:7vw 12vw; }
+    .eyebrow, .number { font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; }
+    h1, h2 { font-family:var(--serif); font-weight:400; }
+    h1 { font-size:clamp(3.2rem, 9vw, 9rem); line-height:.86; max-width:9ch; margin:.6rem 0 1.4rem; }
+    .intro p { max-width:32rem; line-height:1.55; }
+    .chapter { min-height:92vh; padding:4vw 8vw 9vw; position:relative; }
+    .chapter-head { display:flex; gap:1.2rem; align-items:baseline; margin-bottom:2rem; }
+    h2 { font-size:clamp(2rem,5vw,5rem); margin:0; }
+    .frame { position:relative; overflow:hidden; background:#b9b9ac; }
+    .frame img { display:block; width:100%; height:100%; object-fit:cover; }
+    .curtain { height:min(67vw, 70vh); min-height:380px; }
+    .curtain img { object-position:center 55%; }
+    .curtain::before, .curtain::after { content:''; position:absolute; z-index:2; top:0; bottom:0; width:51%; background:#294637; transition:transform 1.15s cubic-bezier(.76,0,.24,1); }
+    .curtain::before { left:0; } .curtain::after { right:0; }
+    .curtain.is-visible::before { transform:translateX(-101%); }
+    .curtain.is-visible::after { transform:translateX(101%); }
+    .curtain-title { position:absolute; z-index:3; inset:auto 0 9%; text-align:center; color:white; text-shadow:0 2px 20px #0008; font:clamp(2rem,8vw,7.5rem)/.95 var(--serif); opacity:0; transform:translateY(22px); transition:opacity .8s .45s, transform .8s .45s; }
+    .curtain.is-visible .curtain-title { opacity:1; transform:none; }
+    .caption { display:flex; justify-content:space-between; gap:2rem; font-size:.8rem; line-height:1.5; margin-top:.8rem; }
+    .caption span:last-child { max-width:30rem; }
+    .parallax-layout { display:grid; grid-template-columns:1fr .65fr; align-items:center; gap:8vw; }
+    .parallax { height:min(58vw, 68vh); min-height:350px; }
+    .parallax img { transform:translateY(var(--shift, 0px)) scale(1.12); }
+    .side-note { max-width:23rem; }
+    .side-note p { line-height:1.65; }
+    .zoom { height:min(55vw, 66vh); min-height:340px; cursor:zoom-in; }
+    .zoom img { transition:transform .75s cubic-bezier(.2,.7,.2,1); }
+    .zoom:hover img, .zoom:focus-within img { transform:scale(1.075); }
+    .zoom-label { position:absolute; right:1rem; bottom:1rem; background:var(--paper); padding:.65rem .85rem; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; }
+    .closing { padding:7vw 12vw 12vw; background:#294637; color:var(--paper); }
+    .closing h2 { max-width:12ch; }
+    .closing p { max-width:38rem; line-height:1.65; }
+    @media (max-width:700px) {
+      header { padding:1rem 5vw; }
+      .intro { min-height:65vh; padding:12vw 7vw; }
+      .chapter { padding:10vw 6vw 18vw; min-height:auto; }
+      .curtain { min-height:64vh; height:64vh; }
+      .caption { display:block; } .caption span { display:block; margin-top:.5rem; }
+      .parallax-layout { grid-template-columns:1fr; gap:1.3rem; }
+      .parallax { height:60vh; min-height:400px; }
+      .side-note { padding-left:8vw; }
+      .zoom { min-height:54vh; height:54vh; }
+      .closing { padding:14vw 7vw 20vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
+      .parallax img { transform:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header><a href="index.html">Villa Carae</a><span>Ensayo · ritmo y espacio</span></header>
+  <main>
+    <section class="intro">
+      <span class="eyebrow">Estudio transversal · 01 / 03</span>
+      <h1>Dejar que el lugar aparezca.</h1>
+      <p>Tres gestos discretos para que el scroll module la distancia: abrir, flotar y acercarse. La imagen sigue mandando.</p>
+    </section>
+    <section class="chapter">
+      <div class="chapter-head"><span class="number">01</span><h2>Umbral</h2></div>
+      <figure style="margin:0">
+        <div class="frame curtain reveal">
+          <img src="assets/fachada_foto_frontal.jpg" alt="Fachada de Villa Carae vista desde el jardín">
+          <div class="curtain-title">La casa, al fondo</div>
+        </div>
+        <figcaption class="caption"><span>Telón → fachada → título</span><span>Dos paños se apartan al entrar en escena. La arquitectura toma el primer plano sin fijar ni capturar el scroll.</span></figcaption>
+      </figure>
+    </section>
+    <section class="chapter">
+      <div class="chapter-head"><span class="number">02</span><h2>Distancia</h2></div>
+      <div class="parallax-layout">
+        <div>
+          <figure style="margin:0">
+            <div class="frame parallax" data-parallax>
+              <img src="assets/vistas_de_dia_balcon.jpg" alt="Vista costera desde el balcón de Villa Carae">
+            </div>
+            <figcaption class="caption"><span>Scroll → deriva mínima</span></figcaption>
+          </figure>
+        </div>
+        <div class="side-note"><span class="eyebrow">Paisaje, no espectáculo</span><p>El plano se mueve unos pocos píxeles respecto al texto. En móvil se reduce el recorrido para conservar la lectura y evitar sensación de cámara inestable.</p></div>
+      </div>
+    </section>
+    <section class="chapter">
+      <div class="chapter-head"><span class="number">03</span><h2>Materia</h2></div>
+      <figure style="margin:0">
+        <div class="frame zoom" tabindex="0" aria-label="Detalle ampliable de piedra clara y ducha"><img src="assets/foto_ducha_habitacion.jpg" alt="Detalle de piedra clara y ducha en una habitación"><span class="zoom-label">Acercar al pasar</span></div>
+        <figcaption class="caption"><span>Hover / foco → detalle</span><span>Una escala corta invita a mirar la piedra. El gesto no contiene información imprescindible y no se activa con scroll.</span></figcaption>
+      </figure>
+    </section>
+    <section class="closing">
+      <span class="eyebrow">Propuesta abierta</span><h2>Movimiento con medida.</h2>
+      <p>Combinar el umbral con una sola deriva lenta y un zoom puntual de detalle. Mantener el resto quieto da aire al recorrido y permite que las tres ideas convivan sin imponer una dirección única.</p>
+    </section>
+  </main>
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+    }), { threshold: 0.28 });
+    reveals.forEach(item => observer.observe(item));
+
+    const planes = document.querySelectorAll('[data-parallax]');
+    let ticking = false;
+    const movePlanes = () => {
+      planes.forEach(plane => {
+        const rect = plane.getBoundingClientRect();
+        const limit = window.matchMedia('(max-width: 700px)').matches ? 14 : 28;
+        const distance = Math.max(-limit, Math.min(limit, (window.innerHeight / 2 - (rect.top + rect.height / 2)) * 0.045));
+        plane.style.setProperty('--shift', `${distance}px`);
+      });
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { window.requestAnimationFrame(movePlanes); ticking = true; }
+    }, { passive: true });
+    movePlanes();
+  </script>
+</body>
+</html>
