@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Tres propuestas visuales para presentar la villa y sus espacios exteriores.">
+  <title>Villa · propuestas visuales | Carae Lab</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, sans-serif; color: #252a26; background: #f3f1ea; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { padding: clamp(1.5rem, 5vw, 5rem) max(1.25rem, calc((100vw - 1180px)/2)); background: #263b32; color: #f4f0e5; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; }
+    h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 7vw, 6.5rem); line-height: .96; max-width: 900px; margin: 1.5rem 0; }
+    header p { max-width: 620px; line-height: 1.65; color: #d3d9cf; }
+    main { max-width: 1180px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    article { background: #fffefa; border: 1px solid #dedbd1; display: flex; flex-direction: column; }
+    article img { width: 100%; aspect-ratio: 1.35; object-fit: cover; display: block; }
+    .copy { padding: 1.25rem; display: flex; flex: 1; flex-direction: column; }
+    h2 { font: 400 1.6rem Georgia, serif; margin: .35rem 0 .7rem; }
+    p { line-height: 1.55; }
+    a { color: #315746; font-weight: 700; }
+    .copy a { margin-top: auto; padding-top: 1rem; }
+    footer { border-top: 1px solid #d7d2c7; padding-top: 1rem; margin-top: 2rem; font-size: .85rem; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } article img { aspect-ratio: 1.55; } }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="eyebrow">Carae · laboratorio visual / 01</span>
+    <h1>Tres maneras de habitar el paisaje.</h1>
+    <p>Propuestas de estructura y ritmo para contar la arquitectura, los jardines, la piscina y los espacios de encuentro de Villa Carae.</p>
+  </header>
+  <main>
+    <div class="grid">
+      <article><img src="../../../assets/foto_exterior_desde_esquina_superior_izquierda_de_la_parcela.jpg" alt="Vista elevada de la villa, la piscina y el jardín"><div class="copy"><span class="eyebrow">01 / Archivo</span><h2>Galería arquitectónica</h2><p>Una composición clara de imágenes grandes, pies breves y datos de cada espacio.</p><a href="galeria/index.html">Explorar propuesta ↗</a></div></article>
+      <article><img src="../../../assets/jardin_suculentas_atardecer.jpg" alt="Jardín seco y fachada al atardecer"><div class="copy"><span class="eyebrow">02 / Materia</span><h2>Un lugar, contado por capas</h2><p>Relato editorial que enlaza luz, piedra, agua y vegetación en una secuencia íntima.</p><a href="relato/index.html">Explorar propuesta ↗</a></div></article>
+      <article><img src="../../../assets/zona_comun_con_piscina_importante.jpg" alt="Terraza con piscina infinita frente al mar"><div class="copy"><span class="eyebrow">03 / Recorrido</span><h2>Del jardín al salón</h2><p>Un paseo pausado desde la parcela hasta la mesa de billar y las vistas al mar.</p><a href="recorrido/index.html">Explorar propuesta ↗</a></div></article>
+    </div>
+    <footer><a href="../../../villa.html">← Volver a Villa</a> · Ensayos estáticos para revisión de composición.</footer>
+  </main>
+</body>
+</html>
