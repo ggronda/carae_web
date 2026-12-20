@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f0e9">
+  <meta name="description" content="Dos interpretaciones editoriales para presentar Carae, una casa junto al Mediterráneo.">
+  <title>Carae — un lugar para bajar el ritmo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#inicio" aria-label="Carae, inicio">carae<span> / IBIZA</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="#casa">La casa</a>
+      <a href="#entorno">El entorno</a>
+      <a class="nav-cta" href="#visita">Planifica tu visita <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Prototipo de portada · Carae</p>
+        <h1 id="page-title">Dos maneras<br>de llegar al silencio.</h1>
+      </div>
+      <p class="intro-copy">Una casa abierta a la luz, al jardín y al horizonte. Elige una composición para explorar la primera impresión.</p>
+    </section>
+
+    <div class="variant-switch" role="group" aria-label="Variantes de portada">
+      <button type="button" class="variant-button is-active" data-variant="a" aria-pressed="true">A <span>La casa, primero</span></button>
+      <button type="button" class="variant-button" data-variant="b" aria-pressed="false">B <span>Dejar espacio</span></button>
+      <p class="variant-hint" aria-live="polite">A · Fotografía panorámica y bienvenida breve</p>
+    </div>
+
+    <section class="hero hero-a" id="casa" aria-label="Variante A: la casa, primero">
+      <img class="hero-image" src="../../../assets/vistas_de_dia_balcon.jpg" alt="Terraza de Carae abierta al mar y al paisaje de Ibiza">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-topline"><span>Ibiza · Islas Baleares</span><span>38°54′ N · 1°25′ E</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Una casa entre jardín y mar</p>
+        <h2>Vuelve a<br>tu propio ritmo.</h2>
+        <a class="light-link" href="#entorno">Conoce Carae <span aria-hidden="true">↓</span></a>
+      </div>
+      <span class="hero-index">01 / 02</span>
+    </section>
+
+    <section class="hero hero-b" id="entorno" aria-label="Variante B: dejar espacio" hidden>
+      <div class="quiet-field">
+        <div class="hero-topline"><span>Ibiza · Islas Baleares</span><span>Un refugio junto al mar</span></div>
+        <div class="quiet-copy">
+          <p class="eyebrow">Casa Carae</p>
+          <h2>El día<br>puede esperar.</h2>
+          <a class="dark-link" href="#visita">Encuentra tu estancia <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="hero-index">02 / 02</span>
+      </div>
+      <figure class="quiet-image">
+        <img src="../../../assets/jardin_suculentas_hacia_abajo.jpg" alt="Jardín mediterráneo de grava y plantas resistentes en Carae">
+        <figcaption>Jardín mediterráneo · Carae</figcaption>
+      </figure>
+    </section>
+
+    <section class="closing" id="visita">
+      <p class="eyebrow">El tiempo, a tu manera</p>
+      <p>Un baño de luz. La sombra del jardín. El mar, siempre cerca.</p>
+      <a href="../../../contacto.html">Empieza a imaginar tu estancia <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer><span>carae / IBIZA</span><span>Un lugar para estar.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
