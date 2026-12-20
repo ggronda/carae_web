@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f7f3">
+  <title>Estudio de color — Carae</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#inicio" aria-label="Carae, inicio del estudio">carae<span> / cuaderno visual</span></a>
+    <span class="issue-tag">LAB 07 · COLOR</span>
+  </header>
+
+  <main id="inicio">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Materia y atmósfera · estudio cromático</p>
+        <h1 id="page-title">El lugar,<br><em>en otra luz.</em></h1>
+      </div>
+      <div class="intro-side">
+        <p>Tres maneras de mirar la misma casa. Cambia la temperatura del fondo, la voz del texto y el acento de cada gesto; la escena permanece.</p>
+        <div class="controls" role="group" aria-label="Enfocar una variante">
+          <button type="button" class="is-active" data-view="all" aria-pressed="true">Comparar</button>
+          <button type="button" data-view="atlantic" aria-pressed="false">Atlántica</button>
+          <button type="button" data-view="stone" aria-pressed="false">Arena</button>
+          <button type="button" data-view="contrast" aria-pressed="false">Contraste</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="variants" aria-label="Tres tratamientos cromáticos">
+      <article class="variant atlantic" data-variant="atlantic">
+        <header class="variant-heading">
+          <span class="number">01</span>
+          <div><p class="eyebrow">Aire y reflejo</p><h2>Luz atlántica</h2></div>
+          <span class="mood">fría · abierta</span>
+        </header>
+        <div class="editorial-card">
+          <div class="card-nav"><a href="#atlantic-scene">carae</a><span>LA CASA&nbsp;&nbsp; · &nbsp;&nbsp;EL LUGAR</span><span class="nav-dot" aria-hidden="true"></span></div>
+          <figure class="scene-image" id="atlantic-scene"><img src="../../../assets/vistas_mirador_arenero.jpg" alt="Casa costera, arena y vegetación vistas desde el mirador"><figcaption>La costa, a media mañana · 36° 43′ N</figcaption></figure>
+          <div class="story">
+            <p class="kicker">Una casa junto al mar</p>
+            <h3>Donde la luz<br><em>se queda un poco más.</em></h3>
+            <p class="body-copy">La piedra guarda el frescor de la mañana. Afuera, el horizonte cambia despacio.</p>
+            <a class="story-link" href="#nota">Una estancia sin prisa <span aria-hidden="true">↗</span></a>
+            <a class="cta" href="#nota">Descubrir la casa <span aria-hidden="true">→</span></a>
+          </div>
+          <footer class="card-foot"><span>01 — Costa abierta</span><span>MAR · PIEDRA · CALMA</span></footer>
+        </div>
+        <p class="variant-note">El azul aparece en el campo y en los pequeños acentos. La superficie marfil mantiene el texto cálido y nítido.</p>
+      </article>
+
+      <article class="variant stone" data-variant="stone">
+        <header class="variant-heading">
+          <span class="number">02</span>
+          <div><p class="eyebrow">Cal y mineral</p><h2>Arena y piedra</h2></div>
+          <span class="mood">cálida · táctil</span>
+        </header>
+        <div class="editorial-card">
+          <div class="card-nav"><a href="#stone-scene">carae</a><span>LA CASA&nbsp;&nbsp; · &nbsp;&nbsp;EL LUGAR</span><span class="nav-dot" aria-hidden="true"></span></div>
+          <figure class="scene-image" id="stone-scene"><img src="../../../assets/vistas_mirador_arenero.jpg" alt="Casa costera, arena y vegetación vistas desde el mirador"><figcaption>La costa, a media mañana · 36° 43′ N</figcaption></figure>
+          <div class="story">
+            <p class="kicker">Una casa junto al mar</p>
+            <h3>Donde la luz<br><em>se queda un poco más.</em></h3>
+            <p class="body-copy">La piedra guarda el frescor de la mañana. Afuera, el horizonte cambia despacio.</p>
+            <a class="story-link" href="#nota">Una estancia sin prisa <span aria-hidden="true">↗</span></a>
+            <a class="cta" href="#nota">Descubrir la casa <span aria-hidden="true">→</span></a>
+          </div>
+          <footer class="card-foot"><span>01 — Costa abierta</span><span>MAR · PIEDRA · CALMA</span></footer>
+        </div>
+        <p class="variant-note">Los neutros minerales ocupan más espacio. Un carbón suave sostiene lectura y botones sin endurecer la escena.</p>
+      </article>
+
+      <article class="variant contrast" data-variant="contrast">
+        <header class="variant-heading">
+          <span class="number">03</span>
+          <div><p class="eyebrow">Sombra y horizonte</p><h2>Tierra y carbón</h2></div>
+          <span class="mood">profunda · serena</span>
+        </header>
+        <div class="editorial-card">
+          <div class="card-nav"><a href="#contrast-scene">carae</a><span>LA CASA&nbsp;&nbsp; · &nbsp;&nbsp;EL LUGAR</span><span class="nav-dot" aria-hidden="true"></span></div>
+          <figure class="scene-image" id="contrast-scene"><img src="../../../assets/vistas_mirador_arenero.jpg" alt="Casa costera, arena y vegetación vistas desde el mirador"><figcaption>La costa, a media mañana · 36° 43′ N</figcaption></figure>
+          <div class="story">
+            <p class="kicker">Una casa junto al mar</p>
+            <h3>Donde la luz<br><em>se queda un poco más.</em></h3>
+            <p class="body-copy">La piedra guarda el frescor de la mañana. Afuera, el horizonte cambia despacio.</p>
+            <a class="story-link" href="#nota">Una estancia sin prisa <span aria-hidden="true">↗</span></a>
+            <a class="cta" href="#nota">Descubrir la casa <span aria-hidden="true">→</span></a>
+          </div>
+          <footer class="card-foot"><span>01 — Costa abierta</span><span>MAR · PIEDRA · CALMA</span></footer>
+        </div>
+        <p class="variant-note">La base oscura da peso a la imagen. Azul pálido en enlace y CTA crea una llamada legible sin competir con el titular.</p>
+      </article>
+    </section>
+
+    <section class="palette" id="nota" aria-labelledby="palette-title">
+      <div class="palette-heading"><p class="eyebrow">Lectura del moodboard</p><h2 id="palette-title">Color como <em>clima,</em><br>no como receta.</h2></div>
+      <div class="palette-copy">
+        <p>La proporción de arena, piedra y cal sirve de punto de partida. En cada escena, los tonos se reparten según la tarea: superficie amplia, lectura, orientación o llamada.</p>
+        <p>En fondos claros, texto carbón y enlaces tierra sostienen la lectura; en la variante oscura, marfil para el texto y azul suave para las acciones destacan con claridad. La misma fotografía conserva su color para poder comparar el efecto del entorno.</p>
+        <div class="swatches" aria-label="Colores de referencia del moodboard">
+          <span style="--swatch:#F9F7F3"><i>#F9F7F3</i><small>40%</small></span><span style="--swatch:#D6CFBF"><i>#D6CFBF</i><small>25%</small></span><span style="--swatch:#A59885"><i>#A59885</i><small>12%</small></span><span style="--swatch:#89755F"><i>#89755F</i><small>10%</small></span><span style="--swatch:#514F49"><i>#514F49</i><small>6%</small></span><span style="--swatch:#ABC9D3"><i>#ABC9D3</i><small>4%</small></span><span style="--swatch:#2A2826"><i>#2A2826</i><small>3%</small></span>
+        </div>
+        <p class="swatch-note">Muestra de los siete tonos citados, de cal a carbón; las proporciones son referencias de presencia en el moodboard.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="page-foot"><span>CARAE · ESTUDIO VISUAL</span><span>Color · 2026</span><a href="#inicio">Volver arriba ↑</a></footer>
+</body>
+</html>
