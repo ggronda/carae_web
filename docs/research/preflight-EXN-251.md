@@ -32,6 +32,7 @@
 3. `npx --yes --package playwright playwright install chromium` descargó Chromium 161.0.8219.4 (revisión Playwright 1260), FFmpeg y headless shell a `~/.cache/ms-playwright`.
 4. `npx --yes --package @playwright/cli playwright-cli install-browser chrome-for-testing` descargó la revisión 1259 que esperaba la CLI.
 5. El lanzamiento explícito con `--browser chromium` encontró el ejecutable, pero el sistema no tiene sus bibliotecas compartidas. El paso bloqueado es la ejecución, no la descarga de la CLI o Chromium.
+6. Retest de alternativa (2026-12-20): `command -v chromium chromium-browser google-chrome google-chrome-stable firefox` no encontró navegadores de sistema. El ejecutable cacheado `chromium-1260/chrome-linux64/chrome` también existe, pero `ldd` reporta las mismas 20 bibliotecas ausentes que la revisión 1259. No se repitió el lanzamiento, ya que el cambio de ejecutable no resuelve la causa del fallo.
 
 `ldd` reportó estos nombres exactos como ausentes: `libglib-2.0.so.0`, `libgobject-2.0.so.0`, `libgio-2.0.so.0`, `libnspr4.so`, `libnss3.so`, `libnssutil3.so`, `libsmime3.so`, `libatk-1.0.so.0`, `libatk-bridge-2.0.so.0`, `libcups.so.2`, `libxkbcommon.so.0`, `libasound.so.2`, `libgbm.so.1`, `libcairo.so.2`, `libpango-1.0.so.0`, `libXcomposite.so.1`, `libXdamage.so.1`, `libXfixes.so.3`, `libXrandr.so.2` y `libatspi.so.0`.
 
