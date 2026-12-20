@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="title desc">
+  <title id="title">Casa junto al mar</title><desc id="desc">Ilustración vectorial original de una villa blanca en una costa mediterránea.</desc>
+  <rect width="900" height="640" fill="#ddd9cc"/><circle cx="704" cy="144" r="78" fill="#c58455"/>
+  <path d="M0 350 145 280l100 59 159-129 148 96 138-84 210 86v332H0Z" fill="#b4b4a1"/>
+  <path d="M0 410c143-50 214 8 332-31 152-50 232 12 350-29 88-31 154-26 218-10v300H0Z" fill="#788f8d"/>
+  <path d="M0 490c128-36 202 28 327-14 145-49 256 32 397-16 80-27 131-25 176-14v194H0Z" fill="#627c7a"/>
+  <path d="M95 387 365 271l224 47v164H95Z" fill="#f1eee5"/>
+  <path d="m61 386 305-133 259 54-35 22-224-47L95 405Z" fill="#7b7667"/>
+  <path d="M125 402 365 300v156H125Z" fill="#e6e1d5"/><path d="M397 302 556 336v129H397Z" fill="#d5d1c5"/>
+  <path d="M156 414h46v64h-46zm88-38h48v83h-48zm202-27h48v61h-48z" fill="#738582"/>
+  <path d="M102 460h504v18H102Z" fill="#8a806c"/><path d="M0 556c147-36 238 21 367-14 139-37 241 6 351-24 73-20 130-16 182-8v130H0Z" fill="#c2b9a2"/>
+  <path d="M700 465c14-20 20-23 32 0m20 6c15-30 30-28 41 0m-144 22c18-29 31-28 44 0m100 7c16-25 29-20 39 2" fill="none" stroke="#596857" stroke-width="9" stroke-linecap="round"/>
+</svg>
