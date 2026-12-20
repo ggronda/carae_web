@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8e7df">
+  <meta name="description" content="Dos maneras de entrar en Carae: un plano en movimiento o una pausa en la luz de Ibiza.">
+  <title>Casa, horizonte | Carae</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-variant="movimiento">
+  <header class="topbar">
+    <a class="wordmark" href="#inicio" aria-label="Carae, inicio">carae <span>/ ibiza</span></a>
+    <a class="visit-link" href="#casa">La casa <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="inicio">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">Prototipo de referencia · 01 / 02</p>
+      <h1 id="intro-title">Una entrada.<br><i>Dos ritmos.</i></h1>
+      <p class="intro-copy">La luz abre el recorrido. Elige cómo empieza el paisaje.</p>
+      <fieldset class="variants" aria-label="Variantes de entrada">
+        <legend>Composición</legend>
+        <label class="variant-card">
+          <input type="radio" name="variant" value="movimiento" checked>
+          <span class="variant-name">01 — Movimiento</span>
+          <span class="variant-detail">Vídeo · pulso continuo</span>
+        </label>
+        <label class="variant-card">
+          <input type="radio" name="variant" value="quietud">
+          <span class="variant-name">02 — Quietud</span>
+          <span class="variant-detail">Imagen · pausa amplia</span>
+        </label>
+      </fieldset>
+    </section>
+
+    <section class="journey" aria-label="Entrada visual a Carae">
+      <div class="journey-track">
+        <div class="landscape" id="landscape">
+          <video class="landscape-video" muted loop playsinline preload="metadata" poster="../../../../assets/foto_piscina.jpg" aria-label="Agua de la piscina y horizonte de Ibiza">
+            <source src="../../../../assets/vistas_piscina.mp4" type="video/mp4">
+          </video>
+          <img class="landscape-image" src="../../../../assets/foto_piscina.jpg" alt="Piscina de Carae enmarcando el mar y el horizonte de Ibiza" fetchpriority="high">
+          <div class="image-shade" aria-hidden="true"></div>
+          <div class="landscape-caption">
+            <span>36° 43′ N · 4° 01′ O</span>
+            <span>Ibiza, Islas Baleares</span>
+          </div>
+          <div class="hero-copy">
+            <p class="hero-kicker">Una casa entre jardín y mar</p>
+            <h2><span>Quédate</span><span>un poco <i>más.</i></span></h2>
+            <a href="#casa">Descubrir la casa <span aria-hidden="true">↓</span></a>
+          </div>
+          <span class="frame-index" aria-hidden="true">01 <i>—</i> 02</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="next-scene" id="casa" aria-labelledby="scene-title">
+      <p class="eyebrow">El paisaje, sin prisa</p>
+      <div class="scene-grid">
+        <h2 id="scene-title">La casa<br>encuentra<br><i>su lugar.</i></h2>
+        <div class="scene-note">
+          <p>La arquitectura se abre al jardín y deja que el horizonte entre despacio. Un lugar para mirar afuera y volver a uno mismo.</p>
+          <a href="../../../../villa.html">Conocer Carae <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="house-view">
+        <img src="../../../../assets/fachada_foto_frontal.jpg" alt="Fachada de Carae integrada en el paisaje mediterráneo" loading="lazy">
+        <figcaption>Casa · luz · horizonte</figcaption>
+      </figure>
+      <div class="closing-line"><span>carae / ibiza</span><span>Un lugar para estar.</span></div>
+    </section>
+  </main>
+</body>
+</html>
