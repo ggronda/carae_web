@@ -1,0 +1,4 @@
+body { font-family: sans-serif; margin: 2rem; color: #222; }
+nav ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
+nav a { color: #24543a; }
+nav a[aria-current="page"] { font-weight: bold; }
