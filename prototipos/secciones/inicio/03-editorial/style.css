@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: #33372f; background: #f2f0e9; font-family: "Helvetica Neue", Arial, sans-serif; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem clamp(1.25rem, 5vw, 5rem); }
+.brand { color: inherit; text-decoration: none; text-transform: uppercase; letter-spacing: .16em; font: 500 .9rem Georgia, serif; }
+.back { color: #62645b; text-decoration: none; font-size: .7rem; letter-spacing: .08em; border-bottom: 1px solid #aaa99d; padding-bottom: .35rem; }
+main { max-width: 1440px; min-height: calc(100svh - 8rem); margin: 0 auto; padding: 3vh clamp(1.25rem, 8vw, 8rem) 2rem; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 8vw, 8rem); align-items: center; }
+.story { position: relative; padding: 1rem 0 3rem; }
+.eyebrow { color: #77796d; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; }
+h1 { margin: 1.4rem 0 1.5rem; font: 400 clamp(4rem, 8vw, 8rem)/.84 Georgia, serif; letter-spacing: -.075em; }
+.lead { max-width: 19rem; color: #67695f; font: 1.03rem/1.6 Georgia, serif; }
+.link { display: inline-flex; gap: 2rem; margin-top: 1.5rem; padding-bottom: .7rem; border-bottom: 1px solid #929286; color: inherit; text-decoration: none; font-size: .72rem; letter-spacing: .08em; }
+.folio { display: block; margin-top: 5rem; color: #8a8b81; font-size: .62rem; letter-spacing: .11em; text-transform: uppercase; }
+.portrait { margin: 0; }
+.portrait img { display: block; width: 100%; height: min(68vh, 650px); min-height: 25rem; object-fit: cover; object-position: center; filter: saturate(.79); }
+figcaption { margin-top: .65rem; color: #77796d; font: italic .82rem Georgia, serif; }
+footer { display: flex; justify-content: space-between; padding: 1rem clamp(1.25rem, 5vw, 5rem); color: #77796d; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; }
+@media (max-width: 700px) { .top { padding-inline: 1.25rem; } main { min-height: auto; padding: 5vh 1.25rem 1rem; display: flex; flex-direction: column; align-items: stretch; gap: 2.5rem; } .story { padding: 0; } h1 { font-size: clamp(4rem, 20vw, 6.5rem); } .folio { margin-top: 2.5rem; } .portrait img { height: 56svh; min-height: 19rem; } footer { padding-inline: 1.25rem; gap: 1rem; } }
