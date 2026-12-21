@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae2">
+  <meta name="description" content="Ensayo editorial Carae sobre el umbral, la casa y el paisaje.">
+  <title>Un lugar entre dos luces · Carae</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#inicio" aria-label="Carae, inicio">carae<span> / casa junto al mar</span></a>
+    <a class="toplink" href="#lugar">La casa <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="inicio">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="kicker">Estudio de referencia <span>·</span> 01 / 02</p>
+      <h1 id="page-title">El paisaje<br>entra <i>despacio.</i></h1>
+      <p class="intro-copy">Una casa para dejar que la luz haga su recorrido.</p>
+    </section>
+
+    <section class="experiment" aria-labelledby="experiment-title">
+      <div class="experiment-head">
+        <div>
+          <p class="kicker">Dos maneras de llegar</p>
+          <h2 id="experiment-title">El primer encuadre</h2>
+        </div>
+        <p class="experiment-note">Cambia la apertura para comparar la escala y el ritmo.</p>
+      </div>
+
+      <div class="choice-row" role="group" aria-label="Elegir composición de apertura">
+        <button class="choice is-active" type="button" data-variant="umbral" aria-pressed="true">
+          <span class="choice-index">A</span><span><strong>Umbral</strong><small>Imagen contenida · paisaje</small></span><span class="choice-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="choice" type="button" data-variant="interior" aria-pressed="false">
+          <span class="choice-index">B</span><span><strong>Adentro</strong><small>Imagen amplia · habitación</small></span><span class="choice-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div class="hero hero-umbral" data-hero>
+        <img class="hero-image" src="../../../assets/vistas_de_dia_balcon.jpg" alt="El mar y la costa vistos desde un balcón de Carae">
+        <div class="hero-shade"></div>
+        <p class="hero-label">Carae · Costa del Sol</p>
+        <p class="hero-line">La calma<br>tiene horizonte.</p>
+        <span class="hero-caption" data-hero-caption>A · El paisaje aparece enmarcado</span>
+      </div>
+
+      <p class="switch-status" aria-live="polite">Variante A · El paisaje aparece dentro de un marco amplio.</p>
+    </section>
+
+    <section class="statement" aria-label="Frase de apertura">
+      <span class="section-number">01 <i>—</i> 04</span>
+      <p>Hay lugares que no piden nada.<br><em>Solo tiempo para mirarlos.</em></p>
+    </section>
+
+    <section class="story story-first" id="lugar">
+      <figure class="story-photo photo-olive">
+        <img src="../../../assets/jardin_suculentas_atardecer.jpg" alt="La casa y el jardín al final de la tarde">
+        <figcaption>La luz baja sin prisa</figcaption>
+      </figure>
+      <div class="story-copy">
+        <p class="kicker">La llegada</p>
+        <h2>De la piedra<br><i>al silencio.</i></h2>
+        <p>El camino se abre entre texturas claras y vegetación baja. Adentro, la casa deja sitio a lo que sucede afuera.</p>
+        <span class="small-coordinate">La casa · rodeada de paisaje</span>
+      </div>
+    </section>
+
+    <section class="story story-reverse">
+      <div class="story-copy">
+        <p class="kicker">La habitación</p>
+        <h2>Una ventana<br>y el día <i>entero.</i></h2>
+        <p>Materiales tranquilos, una pausa para leer y el mar como parte de la estancia. El interior se entiende desde la vista.</p>
+        <span class="small-coordinate">Dentro · cerca del horizonte</span>
+      </div>
+      <figure class="story-photo photo-room">
+        <img src="../../../assets/foto_interior_habitacion_con_vistas_a_exterior.jpg" alt="Habitación de Carae abierta hacia la terraza y el mar">
+        <figcaption>Un lugar para quedarse un poco más</figcaption>
+      </figure>
+    </section>
+
+    <section class="closing">
+      <p class="kicker">Al final del camino</p>
+      <h2>Venir hasta<br><i>aquí.</i></h2>
+      <div class="location-card">
+        <img src="../../../assets/vistas_mirador_arenero.jpg" alt="Terraza de Carae abierta hacia la costa">
+        <div><p class="kicker">Carae · Costa del Sol</p><p>La casa, junto al mar.</p><a href="#inicio">Volver al comienzo <span aria-hidden="true">↑</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>carae / casa junto al mar</span><span>Una interpretación propia · 2026</span></footer>
+</body>
+</html>
