@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #33372f; background: #eeece4; font-family: "Helvetica Neue", Arial, sans-serif; }
+header, footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem clamp(1.25rem, 5vw, 5rem); color: #73756a; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; }
+a { color: inherit; text-decoration: none; border-bottom: 1px solid #a9aa9f; padding-bottom: .3rem; }
+.opening { position: relative; min-height: 65svh; padding: 7vh clamp(1.25rem, 13vw, 13rem); }
+.eyebrow { color: #85877c; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; }
+h1 { margin: 3vh 0 1.4rem; font: 400 clamp(4.5rem, 10vw, 9.5rem)/.82 Georgia, serif; letter-spacing: -.08em; }
+.opening > p:not(.eyebrow) { color: #686a60; font: 1.1rem Georgia, serif; }
+.scroll-cue { position: absolute; bottom: 2rem; color: #898a80; font-size: .63rem; letter-spacing: .13em; text-transform: uppercase; }
+.scene { position: relative; min-height: 130svh; overflow: clip; background: #d6cfbf; isolation: isolate; }
+.scene::before { position: absolute; inset: 0 0 24%; content: ""; background: linear-gradient(140deg, #c0b392, #7a8a82 48%, #53675f); }
+.layer { position: absolute; left: 0; right: 0; height: 36%; animation: appear linear both; animation-timeline: view(); }
+.coast { bottom: 20%; height: 28%; background: linear-gradient(174deg, transparent 0 48%, #53675f 49% 53%, #9da38f 54%); animation-range: entry 5% cover 42%; }
+.house { bottom: 15%; height: 42%; background: linear-gradient(170deg, transparent 0 36%, #e8e2d3 36.5% 63%, #a48a68 63.5% 68%, transparent 68.5%); clip-path: polygon(0 100%, 0 70%, 21% 70%, 21% 38%, 44% 38%, 44% 16%, 70% 16%, 70% 44%, 90% 44%, 90% 100%); animation-range: entry 15% cover 53%; }
+.foreground { bottom: 0; height: 35%; background: linear-gradient(160deg, transparent 0 12%, #686f5d 13% 48%, #303b33 49%); animation-range: entry 28% cover 65%; }
+@keyframes appear { from { transform: translateY(24%); opacity: .35; } to { transform: translateY(0); opacity: 1; } }
+.scene-label { position: absolute; z-index: 3; inset: 1.5rem 1.5rem auto; display: flex; justify-content: space-between; color: white; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; }
+.scene-copy { position: absolute; z-index: 4; left: clamp(1.5rem, 12vw, 12rem); bottom: 27%; width: min(42rem, calc(100% - 3rem)); padding: 1.3rem 1.6rem; color: #f5f1e7; background: rgba(48, 59, 51, .78); animation: copy-in linear both; animation-timeline: view(); animation-range: entry 30% cover 60%; }
+.scene-copy h2 { margin: 1rem 0; font: 400 clamp(3.2rem, 7vw, 7rem)/.9 Georgia, serif; letter-spacing: -.065em; }
+.scene-copy > p:not(.eyebrow) { max-width: 27rem; margin: .65rem 0; font: .9rem/1.5 Georgia, serif; }
+.scene-copy > p:last-child { font: italic 1rem Georgia, serif; }
+@keyframes copy-in { from { opacity: 0; transform: translateY(2rem); } to { opacity: 1; transform: none; } }
+.closing { max-width: 62rem; margin: auto; padding: 12vh 1.5rem 14vh; }
+.static-card { padding: clamp(1.5rem, 6vw, 5rem); background: #d9d4c8; }
+.static-card span { color: #77786e; font-size: .62rem; letter-spacing: .15em; text-transform: uppercase; }
+.static-card h2 { margin: 1.4rem 0; font: 400 clamp(3rem, 7vw, 6.5rem)/.9 Georgia, serif; letter-spacing: -.07em; }
+.static-card p { max-width: 31rem; color: #62645a; font: 1rem/1.65 Georgia, serif; }
+.note { max-width: 34rem; margin-top: 1rem; color: #77796f; font-size: .75rem; line-height: 1.5; }
+footer { padding-block: 1.5rem; }
+@media (max-width: 700px) { header, footer { padding-inline: 1.1rem; font-size: .54rem; } header span { text-align: right; } .opening { min-height: 54svh; padding: 8vh 1.25rem; } h1 { font-size: clamp(4.2rem, 20vw, 6rem); } .scene { min-height: 125svh; } .scene-copy { left: 1.3rem; bottom: 28%; width: calc(100% - 2.6rem); padding: 1rem 1.1rem; } .scene-copy h2 { font-size: 4rem; } .closing { padding-block: 8vh 10vh; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }

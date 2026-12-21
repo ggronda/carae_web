@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #33372f; background: #eeece4; font-family: "Helvetica Neue", Arial, sans-serif; }
+header, footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem clamp(1.25rem, 5vw, 5rem); color: #73756a; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; }
+a { color: inherit; text-decoration: none; border-bottom: 1px solid #a9aa9f; padding-bottom: .3rem; }
+.opening { position: relative; min-height: 65svh; padding: 7vh clamp(1.25rem, 13vw, 13rem); }
+.eyebrow { color: #85877c; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; }
+h1 { margin: 3vh 0 1.4rem; font: 400 clamp(4.5rem, 10vw, 9.5rem)/.82 Georgia, serif; letter-spacing: -.08em; }
+.opening > p:not(.eyebrow) { color: #686a60; font: 1.1rem Georgia, serif; }
+.scroll-cue { position: absolute; bottom: 2rem; color: #898a80; font-size: .63rem; letter-spacing: .13em; text-transform: uppercase; }
+.scene { position: relative; display: grid; min-height: 130svh; place-items: center; overflow: clip; background: #d7d0c0; isolation: isolate; }
+.scene::before { position: absolute; inset: 0; content: ""; background: linear-gradient(168deg, #64736a 0 43%, #d2bf98 43.5% 57%, #87896f 57.5% 100%); }
+.scene-label { position: absolute; z-index: 4; inset: 1.5rem 1.5rem auto; display: flex; justify-content: space-between; color: white; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; }
+.orbit { position: absolute; z-index: 1; left: 50%; top: 44%; border: 1px solid rgba(244, 239, 223, .65); border-radius: 50%; transform: translate(-50%, -50%) scale(.3); animation: zoom linear both; animation-timeline: view(); }
+.orbit-one { width: min(86vw, 72rem); aspect-ratio: 1.7; animation-range: entry 0% cover 70%; }
+.orbit-two { width: min(52vw, 43rem); aspect-ratio: 1.7; animation-range: entry 18% cover 74%; }
+.plane { position: absolute; z-index: 2; left: 50%; top: 44%; width: min(72vw, 58rem); aspect-ratio: 1.6; background: linear-gradient(165deg, #e6dfcf 0 48%, #b4a07a 49% 53%, #626f62 54%); clip-path: polygon(0 100%, 10% 22%, 100% 0, 89% 100%); transform: translate(-50%, -50%) scale(.48); animation: plane-in linear both; animation-timeline: view(); animation-range: entry 10% cover 75%; }
+.house-mark { position: absolute; z-index: 3; left: 50%; top: 44%; width: min(27vw, 20rem); aspect-ratio: 1.55; background: #f0eadc; clip-path: polygon(0 100%, 0 42%, 32% 42%, 32% 18%, 72% 18%, 72% 42%, 100% 42%, 100% 100%); transform: translate(-50%, -50%) scale(.35); animation: house-in linear both; animation-timeline: view(); animation-range: entry 30% cover 75%; }
+@keyframes zoom { to { transform: translate(-50%, -50%) scale(1.3); opacity: .15; } }
+@keyframes plane-in { to { transform: translate(-50%, -50%) scale(1); } }
+@keyframes house-in { to { transform: translate(-50%, -50%) scale(1.18); } }
+.scene-copy { position: absolute; z-index: 5; left: clamp(1.5rem, 12vw, 12rem); bottom: 20%; width: min(42rem, calc(100% - 3rem)); padding: 1.3rem 1.6rem; color: #f5f1e7; background: rgba(48, 59, 51, .78); animation: copy-in linear both; animation-timeline: view(); animation-range: entry 30% cover 60%; }
+.scene-copy h2 { margin: 1rem 0; font: 400 clamp(3.2rem, 7vw, 7rem)/.9 Georgia, serif; letter-spacing: -.065em; }
+.scene-copy > p:not(.eyebrow) { max-width: 27rem; margin: .65rem 0; font: .9rem/1.5 Georgia, serif; }
+.scene-copy > p:last-child { font: italic 1rem Georgia, serif; }
+@keyframes copy-in { from { opacity: 0; transform: translateY(2rem); } to { opacity: 1; transform: none; } }
+.closing { max-width: 62rem; margin: auto; padding: 12vh 1.5rem 14vh; }
+.static-card { padding: clamp(1.5rem, 6vw, 5rem); background: #d9d4c8; }
+.static-card span { color: #77786e; font-size: .62rem; letter-spacing: .15em; text-transform: uppercase; }
+.static-card h2 { margin: 1.4rem 0; font: 400 clamp(3rem, 7vw, 6.5rem)/.9 Georgia, serif; letter-spacing: -.07em; }
+.static-card p { max-width: 31rem; color: #62645a; font: 1rem/1.65 Georgia, serif; }
+.note { max-width: 34rem; margin-top: 1rem; color: #77796f; font-size: .75rem; line-height: 1.5; }
+footer { padding-block: 1.5rem; }
+@media (max-width: 700px) { header, footer { padding-inline: 1.1rem; font-size: .54rem; } header span { text-align: right; } .opening { min-height: 54svh; padding: 8vh 1.25rem; } h1 { font-size: clamp(4.2rem, 20vw, 6rem); } .scene { min-height: 125svh; } .scene-copy { left: 1.3rem; bottom: 25%; width: calc(100% - 2.6rem); padding: 1rem 1.1rem; } .scene-copy h2 { font-size: 4rem; } .orbit-one { width: 130vw; } .orbit-two { width: 85vw; } .plane { width: 100vw; } .house-mark { width: 48vw; } .closing { padding-block: 8vh 10vh; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
