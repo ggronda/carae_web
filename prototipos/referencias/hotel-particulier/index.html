@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e5dc">
+  <meta name="description" content="Estudio Carae de una bienvenida envolvente y una elección clara de estancia.">
+  <title>Umbral · una casa entre jardín y mar — Carae</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-variant="layers">
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Carae, inicio">carae<span> / casa junto al mar</span></a>
+    <nav aria-label="Navegación principal">
+      <a href="#estancias">Estancias</a>
+      <a href="#casa">La casa</a>
+    </nav>
+    <a class="book-link" href="#estancias">Consultar estancia <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-photo" src="../../../assets/jardin_suculentas_atardecer.jpg" alt="Jardín de suculentas y fachada al atardecer" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-topline"><span>Casa Carae · Costa Blanca</span><span>38° 39′ N / 0° 05′ E</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Un lugar para volver al paisaje</p>
+        <h1 id="hero-title">La luz<br>se queda.</h1>
+        <p class="hero-note">Una casa abierta al jardín, al agua<br>y al tiempo que sucede entre ambos.</p>
+      </div>
+      <div class="hero-bottom"><span>Casa, jardín y horizonte</span><a href="#casa">Descubrir la casa <span aria-hidden="true">↓</span></a></div>
+      <span class="hero-index" aria-hidden="true">01 — 03</span>
+    </section>
+
+    <section class="study-intro" id="casa" aria-labelledby="study-title">
+      <div>
+        <p class="eyebrow">Un umbral, dos ritmos</p>
+        <h2 id="study-title">Elegir dónde<br><em>despertar.</em></h2>
+      </div>
+      <div class="study-side">
+        <p>La casa se despliega en calma: primero el jardín y el horizonte, después los espacios íntimos. Dos estancias reúnen maneras distintas de habitar la misma luz.</p>
+        <div class="variant-switch" role="group" aria-label="Variantes de composición">
+          <span>Composición</span>
+          <button type="button" data-set-variant="layers" aria-pressed="true">A · Capas</button>
+          <button type="button" data-set-variant="quiet" aria-pressed="false">B · Esencial</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rooms" id="estancias" aria-labelledby="rooms-title">
+      <div class="rooms-heading">
+        <div><p class="eyebrow">Dos estancias · una casa</p><h2 id="rooms-title">Tu manera<br>de <em>quedarte.</em></h2></div>
+        <p>Explora dos configuraciones de habitación.<br>La elección queda aquí en modo visual.</p>
+      </div>
+      <div class="room-grid">
+        <article class="room-card">
+          <div class="room-image"><img src="../../../assets/foto_interior_habitacion.jpg" alt="Habitación Carae con cama y escritorio de madera" loading="lazy"><span class="room-number">01</span></div>
+          <div class="room-info"><div><p class="eyebrow">Interior · 42 m²</p><h3>La terraza</h3></div><p>Una habitación serena con el jardín al otro lado del cristal.</p></div>
+          <button class="select-room" type="button" aria-pressed="false">Elegir esta estancia <span aria-hidden="true">＋</span></button>
+        </article>
+        <article class="room-card">
+          <div class="room-image"><img src="../../../assets/foto_interior_habitacion_con_vistas_a_exterior.jpg" alt="Habitación con terraza y vistas al mar" loading="lazy"><span class="room-number">02</span></div>
+          <div class="room-info"><div><p class="eyebrow">Interior · 48 m²</p><h3>El horizonte</h3></div><p>La luz del mar acompaña una estancia recogida y abierta.</p></div>
+          <button class="select-room" type="button" aria-pressed="false">Elegir esta estancia <span aria-hidden="true">＋</span></button>
+        </article>
+      </div>
+      <p class="selection-note" aria-live="polite">Elige una estancia para marcar tu preferencia.</p>
+    </section>
+
+    <section class="closing" aria-label="Cierre">
+      <img src="../../../assets/piscina_infiniti_importante_bonita.jpg" alt="Agua tranquila y costa al fondo" loading="lazy">
+      <div><p class="eyebrow">Al final del día</p><p class="closing-word">Pausa.</p><a href="#estancias">Volver a las estancias ↑</a></div>
+    </section>
+  </main>
+  <footer><span>CARAE · CASA JUNTO AL MAR</span><span>Estudio de composición · 2026</span></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
