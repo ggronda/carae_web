@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e9e5db" />
+    <title>La casa abierta — Villa Carae</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="villa-page">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="masthead">
+      <a class="brand" href="index.html">carae<span> / villa</span></a
+      ><span class="masthead-note">02 — La casa abierta</span
+      ><button
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="scene-menu"
+      >
+        <span class="menu-word">Recorrido</span><i></i><i></i>
+      </button>
+    </header>
+    <nav
+      class="scene-menu"
+      id="scene-menu"
+      aria-label="Recorrido por Villa Carae"
+      inert
+    >
+      <div class="menu-top">
+        <span>VILLA CARAE · ÍNDICE</span
+        ><button class="menu-close" aria-label="Cerrar menú">
+          Cerrar <b>×</b>
+        </button>
+      </div>
+      <div class="menu-links">
+        <a href="index.html"><small>00</small>La llegada</a
+        ><a href="concepto.html"><small>01</small>Una forma de estar</a
+        ><a href="villa.html"><small>02</small>La casa abierta</a
+        ><a href="habitaciones.html"><small>03</small>Dos habitaciones</a
+        ><a href="entorno.html"><small>04</small>La costa</a
+        ><a href="experiencias.html"><small>05</small>Tiempo compartido</a
+        ><a href="contacto.html"><small>06</small>Contacto y ubicación</a>
+      </div>
+      <p class="menu-foot">Villa Carae <span>·</span> Cádiz, España</p>
+    </nav>
+    <main id="contenido">
+      <section class="villa-lead chapter-reveal">
+        <div class="villa-lead-copy">
+          <span class="eyebrow">02 — LA VILLA / ESPACIOS ABIERTOS</span>
+          <h1>Una casa<br />que mira<br /><i>lejos.</i></h1>
+          <p>
+            Desde la fachada al jardín, cada plano deja pasar el aire y conduce
+            la mirada hacia el agua.
+          </p>
+          <span class="folio">CASA · JARDÍN · TERRAZA</span>
+        </div>
+        <button
+          class="image-button villa-main-image"
+          data-lightbox="../../../assets/fachada_foto_frontal.jpg"
+          data-caption="La casa, vista desde el jardín"
+          aria-label="Ampliar fotografía de la fachada"
+        >
+          <img
+            src="../../../assets/fachada_foto_frontal.jpg"
+            alt="La fachada de Villa Carae, con jardín seco y ladera"
+            fetchpriority="high"
+          /><span class="zoom-mark">↗ <small>AMPLIAR</small></span>
+        </button>
+      </section>
+      <section class="villa-rhythm">
+        <p class="villa-note">La casa no se descubre<br />de una vez.</p>
+        <figure class="villa-pool">
+          <img
+            src="../../../assets/zona_comun_con_piscina_importante.jpg"
+            alt="Terraza común junto a la piscina y frente al horizonte"
+            loading="lazy"
+          />
+          <figcaption>
+            La terraza prolonga el interior hacia el paisaje.
+          </figcaption>
+        </figure>
+        <div class="villa-detail">
+          <span class="eyebrow">LUZ ABIERTA / AGUA QUIETA</span>
+          <h2>Entre el<br />solárium y<br /><i>la sombra.</i></h2>
+          <p>
+            La piscina, la terraza y el jardín forman una secuencia de espacios
+            al aire libre. El billar aparece como otro punto de encuentro dentro
+            de la casa.
+          </p>
+          <figure>
+            <img
+              src="../../../assets/foto_escalera_bonita.jpg"
+              alt="Escalera interior blanca junto a un patio con plantas"
+              loading="lazy"
+            />
+            <figcaption>Un giro de luz en el interior.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="villa-strip">
+        <img
+          src="../../../assets/jardin_suculentas_atardecer.jpg"
+          alt="Vegetación y casa durante la hora dorada"
+          loading="lazy"
+        />
+        <p>La tarde baja<br />por el jardín.</p>
+        <a href="habitaciones.html">03 · Dos habitaciones ↗</a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="index.html">carae<span> / villa</span></a
+      ><span>Un lugar para estar.</span
+      ><a href="habitaciones.html">Continuar <b>↗</b></a>
+    </footer>
+    <div class="page-veil" aria-hidden="true"></div>
+    <dialog class="lightbox" aria-label="Galería de Villa Carae">
+      <button class="lightbox-close" aria-label="Cerrar imagen ampliada">
+        ×</button
+      ><img alt="" />
+      <p></p>
+      <button class="lightbox-prev" aria-label="Fotografía anterior">←</button
+      ><button class="lightbox-next" aria-label="Fotografía siguiente">
+        →
+      </button>
+    </dialog>
+  </body>
+</html>

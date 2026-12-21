@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e9e5db" />
+    <title>La costa — Villa Carae</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="coast-page">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="masthead">
+      <a class="brand" href="index.html">carae<span> / villa</span></a
+      ><span class="masthead-note">04 — La costa</span
+      ><button
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="scene-menu"
+      >
+        <span class="menu-word">Recorrido</span><i></i><i></i>
+      </button>
+    </header>
+    <nav
+      class="scene-menu"
+      id="scene-menu"
+      aria-label="Recorrido por Villa Carae"
+      inert
+    >
+      <div class="menu-top">
+        <span>VILLA CARAE · ÍNDICE</span
+        ><button class="menu-close" aria-label="Cerrar menú">
+          Cerrar <b>×</b>
+        </button>
+      </div>
+      <div class="menu-links">
+        <a href="index.html"><small>00</small>La llegada</a
+        ><a href="concepto.html"><small>01</small>Una forma de estar</a
+        ><a href="villa.html"><small>02</small>La casa abierta</a
+        ><a href="habitaciones.html"><small>03</small>Dos habitaciones</a
+        ><a href="entorno.html"><small>04</small>La costa</a
+        ><a href="experiencias.html"><small>05</small>Tiempo compartido</a
+        ><a href="contacto.html"><small>06</small>Contacto y ubicación</a>
+      </div>
+      <p class="menu-foot">Villa Carae <span>·</span> Cádiz, España</p>
+    </nav>
+    <main id="contenido">
+      <section class="coast-hero chapter-reveal">
+        <div class="coast-hero-image">
+          <img
+            src="../../../assets/vistas_mirador_arenero.jpg"
+            alt="Terraza ajardinada junto a la casa con la costa al fondo"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="coast-hero-title">
+          <span class="eyebrow">04 — EL ENTORNO / COSTA DE CÁDIZ</span>
+          <h1>El mar<br />como <i>rumbo.</i></h1>
+        </div>
+        <span class="coast-vertical"
+          >ATLÁNTICO · LUZ CAMBIANTE · HORIZONTE ABIERTO</span
+        >
+      </section>
+      <section class="coast-text">
+        <span class="eyebrow">CERCA DEL AGUA / LEJOS DEL RUIDO</span>
+        <p>
+          Desde la casa, el horizonte se abre sobre el litoral atlántico.
+          Atlanterra y Zahara de los Atunes forman parte de esta costa; Bolonia,
+          Tarifa, Conil y Barbate aparecen en el mapa amplio del entorno.
+        </p>
+        <span class="coast-small"
+          >Los nombres describen la región. No indican distancias ni tiempos de
+          trayecto.</span
+        >
+      </section>
+      <section class="coast-image-story">
+        <button
+          class="image-button coast-wide"
+          data-lightbox="../../../assets/vistas_de_dia_balcon.jpg"
+          data-caption="El litoral visto desde el balcón"
+          aria-label="Ampliar fotografía del horizonte"
+        >
+          <img
+            src="../../../assets/vistas_de_dia_balcon.jpg"
+            alt="Panorámica diurna del mar y la costa desde un balcón"
+            loading="lazy"
+          /><span class="zoom-mark">↗ <small>AMPLIAR</small></span>
+        </button>
+        <div class="coast-caption">
+          <span>UNA LÍNEA LARGA</span>
+          <p>La mañana cambia de color sobre el agua.</p>
+        </div>
+      </section>
+      <section class="coast-places">
+        <p>Una geografía<br />para <i>ir despacio.</i></p>
+        <div class="place-lines">
+          <span>01 — Atlanterra / Zahara de los Atunes</span
+          ><span>02 — Bolonia</span><span>03 — Tarifa</span
+          ><span>04 — Conil / Barbate</span
+          ><small
+            >Selección de lugares citados en el briefing; sin indicaciones de
+            ruta.</small
+          >
+        </div>
+        <a href="experiencias.html" class="large-next"
+          >05 <span>Tiempo compartido</span> ↗</a
+        >
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="index.html">carae<span> / villa</span></a
+      ><span>Un lugar para estar.</span
+      ><a href="experiencias.html">Continuar <b>↗</b></a>
+    </footer>
+    <div class="page-veil" aria-hidden="true"></div>
+    <dialog class="lightbox" aria-label="Galería del entorno">
+      <button class="lightbox-close" aria-label="Cerrar imagen ampliada">
+        ×</button
+      ><img alt="" />
+      <p></p>
+      <button class="lightbox-prev" aria-label="Fotografía anterior">←</button
+      ><button class="lightbox-next" aria-label="Fotografía siguiente">
+        →
+      </button>
+    </dialog>
+  </body>
+</html>
