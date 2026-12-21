@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e7df">
+  <meta name="description" content="Una lectura editorial de Carae: arquitectura serena, materia y horizonte.">
+  <title>Casa entre piedra y mar | Carae</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-variant="umbral">
+  <header class="topbar">
+    <a class="wordmark" href="#inicio" aria-label="Carae, inicio">carae <span>/ ibiza</span></a>
+    <a class="visit-link" href="#estancia">La estancia <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main id="inicio">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">Prototipo de referencia · 01 / 02</p>
+      <h1 id="intro-title">La calma<br><i>tiene materia.</i></h1>
+      <p class="intro-copy">Dos formas de presentar una casa que pertenece al paisaje.</p>
+      <fieldset class="variants" aria-label="Variantes de portada">
+        <legend>Ensayo de composición</legend>
+        <label class="variant-card">
+          <input type="radio" name="variant" value="umbral" checked>
+          <span class="variant-name">01 — Umbral</span>
+          <span class="variant-detail">Arquitectura primero · título sobre imagen</span>
+        </label>
+        <label class="variant-card">
+          <input type="radio" name="variant" value="pausa">
+          <span class="variant-name">02 — Pausa</span>
+          <span class="variant-detail">Texto primero · paisaje enmarcado</span>
+        </label>
+      </fieldset>
+    </section>
+
+    <section class="hero" aria-label="Portada de Carae">
+      <div class="hero-frame">
+        <img src="../../../../assets/fachada_foto_frontal.jpg" alt="Casa Carae en la ladera mediterránea, rodeada de jardín seco" fetchpriority="high">
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-meta"><span>Casa Carae · Mediterráneo</span><span>Islas Baleares</span></div>
+        <div class="hero-copy">
+          <p>Arquitectura · jardín · horizonte</p>
+          <h2>Un lugar<br>para <i>estar.</i></h2>
+          <a href="#estancia">Entrar en Carae <span aria-hidden="true">↓</span></a>
+        </div>
+        <span class="hero-index" aria-hidden="true">01 <i>—</i> 02</span>
+      </div>
+    </section>
+
+    <section class="story" id="estancia" aria-labelledby="story-title">
+      <p class="eyebrow">Una casa, dos escalas</p>
+      <div class="story-heading">
+        <h2 id="story-title">De la piedra<br>al <i>horizonte.</i></h2>
+        <p>La luz llega a los materiales y después se abre al mar. Entre ambos, un refugio sencillo para bajar el ritmo y quedarse cerca de lo esencial.</p>
+      </div>
+      <figure class="wide-image">
+        <img src="../../../../assets/foto_interior_habitacion.jpg" alt="Habitación de Carae con madera cálida y luz natural" loading="lazy">
+        <figcaption><span>01 / Interior</span><span>Luz de mañana · madera y cal</span></figcaption>
+      </figure>
+      <div class="detail-row">
+        <figure class="detail-image">
+          <img src="../../../../assets/foto_escalera_bonita.jpg" alt="Escalera curva de Carae junto al patio interior" loading="lazy">
+          <figcaption>La casa se descubre despacio.</figcaption>
+        </figure>
+        <div class="detail-copy">
+          <p class="eyebrow">La estancia</p>
+          <h3>Dentro,<br>la luz <i>permanece.</i></h3>
+          <p>Cal, piedra y madera acompañan una vida sin demasiadas cosas. Cada estancia guarda una relación distinta con el jardín y el cielo.</p>
+          <a href="#paisaje">Seguir el recorrido <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="landscape" id="paisaje" aria-labelledby="landscape-title">
+      <img src="../../../../assets/foto_piscina.jpg" alt="Piscina infinita de Carae abierta al mar" loading="lazy">
+      <div class="landscape-shade" aria-hidden="true"></div>
+      <div class="landscape-copy">
+        <p class="eyebrow">02 / Afuera</p>
+        <h2 id="landscape-title">Y después,<br><i>el mar.</i></h2>
+        <p>La casa deja paso al paisaje.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="closing"><span>carae / ibiza</span><span>Una casa entre jardín y mar.</span><a href="#inicio">Volver arriba ↑</a></footer>
+</body>
+</html>
