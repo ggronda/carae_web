@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: #3a3b36; background: #faf9f5; font-family: Arial, sans-serif; }
+header, footer { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem clamp(1.25rem, 5vw, 5rem); }
+.brand { color: inherit; text-decoration: none; font: 500 .85rem Georgia, serif; letter-spacing: .15em; text-transform: uppercase; }
+.back { color: #77766e; text-decoration: none; font-size: .68rem; letter-spacing: .06em; border-bottom: 1px solid #c9c7bf; padding-bottom: .35rem; }
+main { max-width: 1440px; min-height: calc(100svh - 8rem); margin: 0 auto; padding: 3rem clamp(1.25rem, 9vw, 9rem) 4rem; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 8vw; }
+.topline { grid-column: 1 / -1; display: flex; justify-content: space-between; color: #95938a; font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; }
+.statement { align-self: center; padding: 8rem 0 10rem; }
+h1 { margin: 0 0 1.8rem; font: 400 clamp(4.7rem, 9vw, 8rem)/.83 Georgia, serif; letter-spacing: -.075em; }
+.lead { max-width: 17rem; margin: 0; color: #77766e; font: .95rem/1.7 Georgia, serif; }
+.link { display: inline-flex; gap: 2rem; margin-top: 2rem; padding-bottom: .6rem; border-bottom: 1px solid #b8b6ad; color: inherit; text-decoration: none; font-size: .67rem; letter-spacing: .08em; }
+figure { align-self: end; margin: 0 0 1rem; }
+figure img { display: block; width: 100%; height: min(38vh, 360px); min-height: 16rem; object-fit: cover; object-position: 54% center; filter: saturate(.65); }
+figcaption { margin-top: .7rem; color: #95938a; font: italic .75rem Georgia, serif; }
+footer { border-top: 1px solid #e8e7e1; color: #95938a; font-size: .6rem; letter-spacing: .13em; text-transform: uppercase; }
+footer nav { display: flex; gap: 1.25rem; }
+footer a { color: inherit; text-decoration: none; }
+@media (max-width: 700px) { header { padding-inline: 1.25rem; } main { min-height: auto; padding: 3rem 1.25rem 3rem; grid-template-columns: 1fr; grid-template-rows: auto auto auto; } .topline { flex-direction: column; gap: .55rem; } .statement { padding: 6rem 0 5rem; } h1 { font-size: clamp(4.5rem, 21vw, 6.5rem); } figure { width: 78%; justify-self: end; } figure img { height: 30svh; min-height: 14rem; } footer { padding-inline: 1.25rem; } }
