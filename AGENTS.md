@@ -45,3 +45,11 @@ Ejecuta comprobaciones pequeñas desde el `app-server` que trabajará en el issu
 - Observa solo referencias públicas y registra URL, fecha, viewport y fuente. Describe patrones propios (composición, ritmo, navegación, jerarquía) y CSS/DOM a nivel de observación; no copies código, textos, imágenes, vídeos ni otros medios protegidos.
 - Captura escritorio y móvil con Playwright en `output/playwright/` cuando el navegador esté disponible. Conserva capturas de referencias en uso interno del workspace y no publiques material privado.
 - Revisa `docs/assets-inventory.md` antes de pedir recursos. No descargues assets externos salvo que sean necesarios; registra titular, licencia, URL y atribución antes de incorporar cualquiera. Confirma derechos de los assets propios antes de publicarlos.
+
+## Criterio gráfico y definición de terminado
+
+- Conserva los ensayos y comparadores como archivo de investigación. Los sitios completos de autor viven en `prototipos/completos/<referente>/`, cada uno con entrada propia y recorrido autónomo; no conviertas la portada del repo en un mosaico de pruebas.
+- Diseña páginas con composición y ritmo propios por referente. Evita repetir una plantilla de hero, tarjetas, badges o bloques vacíos. Da protagonismo a fotografía legítima de Carae y usa texto concreto del briefing; no inventes servicios, disponibilidad, precios o nombres de estancias.
+- Cada sitio completo debe tener navegación de ida y vuelta funcional, enlaces internos relativos, contenido acabado en todas sus páginas, adaptación móvil y al menos tres interacciones JavaScript/motion propias, observadas y probadas en navegador. Respeta teclado y `prefers-reduced-motion`.
+- Antes de cerrar una web completa, abre su `index.html` local, recorre sus páginas y menús en escritorio y móvil, verifica imágenes, fuentes, consola y enlaces, y conserva capturas propias. Si una capacidad exige servidor, anota el motivo y el comando verificado. Un archivo generado o una captura aislada no demuestra que la experiencia esté terminada.
+- Las familias y medios deben ser legales para el uso previsto. Si no constan archivos o permisos, documenta el fallback y la confirmación pendiente; no presentes recursos remotos o derechos desconocidos como resueltos.
