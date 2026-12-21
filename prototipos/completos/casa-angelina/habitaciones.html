@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e9e5db" />
+    <title>Dos habitaciones — Villa Carae</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="rooms-page">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="masthead">
+      <a class="brand" href="index.html">carae<span> / villa</span></a
+      ><span class="masthead-note">03 — Dos habitaciones</span
+      ><button
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="scene-menu"
+      >
+        <span class="menu-word">Recorrido</span><i></i><i></i>
+      </button>
+    </header>
+    <nav
+      class="scene-menu"
+      id="scene-menu"
+      aria-label="Recorrido por Villa Carae"
+      inert
+    >
+      <div class="menu-top">
+        <span>VILLA CARAE · ÍNDICE</span
+        ><button class="menu-close" aria-label="Cerrar menú">
+          Cerrar <b>×</b>
+        </button>
+      </div>
+      <div class="menu-links">
+        <a href="index.html"><small>00</small>La llegada</a
+        ><a href="concepto.html"><small>01</small>Una forma de estar</a
+        ><a href="villa.html"><small>02</small>La casa abierta</a
+        ><a href="habitaciones.html"><small>03</small>Dos habitaciones</a
+        ><a href="entorno.html"><small>04</small>La costa</a
+        ><a href="experiencias.html"><small>05</small>Tiempo compartido</a
+        ><a href="contacto.html"><small>06</small>Contacto y ubicación</a>
+      </div>
+      <p class="menu-foot">Villa Carae <span>·</span> Cádiz, España</p>
+    </nav>
+    <main id="contenido">
+      <section class="rooms-heading">
+        <span class="eyebrow">03 — HABITACIONES / UNA JUNTO A LA OTRA</span>
+        <h1>Dos maneras<br />de <i>despertar.</i></h1>
+        <p>
+          Dos habitaciones, cada una con su terraza. Comparten la luz del sur y
+          la cercanía del mar; cada una conserva su propia perspectiva.
+        </p>
+      </section>
+      <section
+        class="room-pair"
+        aria-label="Comparación de las dos habitaciones"
+      >
+        <article class="room room-one">
+          <span class="room-no">I / INTERIOR</span
+          ><button
+            class="image-button room-image"
+            data-lightbox="../../../assets/foto_interior_habitacion.jpg"
+            data-caption="Dormitorio y espacio interior"
+            aria-label="Ampliar fotografía de la primera habitación"
+          >
+            <img
+              src="../../../assets/foto_interior_habitacion.jpg"
+              alt="Dormitorio con cama, escritorio de madera y baño acristalado"
+              fetchpriority="high"
+            /><span class="zoom-mark">↗ <small>AMPLIAR</small></span>
+          </button>
+          <div class="room-details">
+            <h2>La pausa<br />hacia <i>dentro.</i></h2>
+            <p>
+              Un espacio sereno que prolonga la mirada hasta el exterior. La
+              terraza acompaña la habitación y abre una pausa privada frente al
+              paisaje.
+            </p>
+            <button class="room-toggle" aria-expanded="false">
+              Leer la habitación <span>＋</span>
+            </button>
+            <div class="room-more" hidden>
+              <p>
+                La fotografía deja ver la cama, un escritorio de madera y el
+                baño acristalado. El brief no asigna nombres ni equipamientos
+                adicionales a esta estancia.
+              </p>
+            </div>
+          </div>
+          <button
+            class="image-button room-terrace"
+            data-lightbox="../../../assets/vistas_desde_habitacion.jpg"
+            data-caption="Terraza con vistas desde una habitación"
+            aria-label="Ampliar vista desde la primera terraza"
+          >
+            <img
+              src="../../../assets/vistas_desde_habitacion.jpg"
+              alt="Terraza amueblada y mar vistos desde una habitación"
+              loading="lazy"
+            /><span class="image-caption"
+              >Una terraza · el horizonte delante</span
+            >
+          </button>
+        </article>
+        <span class="room-divider" aria-hidden="true">&</span>
+        <article class="room room-two">
+          <span class="room-no">II / VISTA</span
+          ><button
+            class="image-button room-image"
+            data-lightbox="../../../assets/foto_interior_habitacion_con_vistas_a_exterior.jpg"
+            data-caption="Habitación abierta visualmente hacia la terraza"
+            aria-label="Ampliar fotografía de la segunda habitación"
+          >
+            <img
+              src="../../../assets/foto_interior_habitacion_con_vistas_a_exterior.jpg"
+              alt="Dormitorio encuadrado a través de un ventanal con la terraza y el mar al fondo"
+              loading="lazy"
+            /><span class="zoom-mark">↗ <small>AMPLIAR</small></span>
+          </button>
+          <div class="room-details">
+            <h2>La mirada<br />hacia <i>fuera.</i></h2>
+            <p>
+              La terraza se vuelve parte de la habitación: un umbral entre el
+              interior y la línea abierta del mar.
+            </p>
+            <button class="room-toggle" aria-expanded="false">
+              Leer la habitación <span>＋</span>
+            </button>
+            <div class="room-more" hidden>
+              <p>
+                La imagen muestra una cama, un ventanal y la vista hacia la
+                terraza. No se indican nombres comerciales, disponibilidad ni
+                diferencias de capacidad.
+              </p>
+            </div>
+          </div>
+          <button
+            class="image-button room-terrace"
+            data-lightbox="../../../assets/vistas_foto_importante.jpg"
+            data-caption="Terraza y horizonte desde la casa"
+            aria-label="Ampliar vista desde la segunda terraza"
+          >
+            <img
+              src="../../../assets/vistas_foto_importante.jpg"
+              alt="Terraza con sillones y mesa frente al mar"
+              loading="lazy"
+            /><span class="image-caption">Otra terraza · la luz cambia</span>
+          </button>
+        </article>
+      </section>
+      <section class="rooms-foot">
+        <span>01 — 02 / EN PARALELO</span>
+        <p>Dos perspectivas, una misma casa.</p>
+        <a class="text-link" href="entorno.html"
+          >Seguir hacia la costa <span>↘</span></a
+        >
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="index.html">carae<span> / villa</span></a
+      ><span>Un lugar para estar.</span
+      ><a href="entorno.html">Continuar <b>↗</b></a>
+    </footer>
+    <div class="page-veil" aria-hidden="true"></div>
+    <dialog class="lightbox" aria-label="Galería de habitaciones">
+      <button class="lightbox-close" aria-label="Cerrar imagen ampliada">
+        ×</button
+      ><img alt="" />
+      <p></p>
+      <button class="lightbox-prev" aria-label="Fotografía anterior">←</button
+      ><button class="lightbox-next" aria-label="Fotografía siguiente">
+        →
+      </button>
+    </dialog>
+  </body>
+</html>
