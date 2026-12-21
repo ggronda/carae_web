@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae1">
+  <meta name="description" content="Villa Carae: una casa abierta a la luz, el jardín y el horizonte mediterráneo.">
+  <title>Villa Carae — Un lugar para mirar lejos</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <a class="wordmark" href="index.html" aria-label="Villa Carae, inicio"><span>VILLA</span><b>Carae</b></a>
+    <p class="top-note">Una casa abierta al Mediterráneo</p>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-menu"><span class="menu-icon"></span><span class="menu-label">Menú</span></button>
+  </header>
+  <nav class="site-menu" id="site-menu" aria-label="Navegación principal" role="dialog" aria-modal="true" inert>
+    <div class="menu-heading"><span>Villa Carae</span><button class="menu-close" aria-label="Cerrar menú">Cerrar <span>×</span></button></div>
+    <ol>
+      <li><a href="index.html" aria-current="page"><i>01</i> Inicio <span>↗</span></a></li>
+      <li><a href="concepto.html"><i>02</i> La casa y su idea <span>↗</span></a></li>
+      <li><a href="villa.html"><i>03</i> Villa, jardín y agua <span>↗</span></a></li>
+      <li><a href="habitaciones.html"><i>04</i> Las habitaciones <span>↗</span></a></li>
+      <li><a href="entorno.html"><i>05</i> El entorno <span>↗</span></a></li>
+      <li><a href="experiencias.html"><i>06</i> Días en la isla <span>↗</span></a></li>
+      <li><a href="contacto.html"><i>07</i> Ubicación y contacto <span>↗</span></a></li>
+    </ol>
+    <p class="menu-foot">Mallorca · Casa junto al mar</p>
+  </nav>
+  <main id="contenido">
+    <section class="home-intro">
+      <div class="intro-copy"><p class="eyebrow">Una pausa en la costa de Mallorca <span>— 01 / 07</span></p><h1>Que el día<br><em>encuentre su ritmo.</em></h1><p class="intro-lede">Villa Carae se abre al mar y al jardín. La luz entra despacio; cada estancia prolonga la conversación con el paisaje.</p><a class="text-link" href="concepto.html">Entrar en la casa <span>↗</span></a></div>
+      <figure class="home-image reveal-image"><img src="../../../assets/jardin_suculentas_atardecer.jpg" alt="Jardín de suculentas y fachada bañados por la luz cálida del atardecer" fetchpriority="high"><figcaption><span class="hero-caption">El jardín, al final de la tarde</span><span class="hero-marker">01 — Luz baja</span></figcaption><div class="scene-switch" role="group" aria-label="Elegir paisaje de apertura"><button type="button" aria-pressed="true" data-scene-choice="garden">01 Jardín</button><button type="button" aria-pressed="false" data-scene-choice="sea">02 Horizonte</button></div></figure>
+      <span class="vertical-note">36° · paisaje mediterráneo · Villa Carae</span>
+    </section>
+    <section class="opening-line scene" data-scene>
+      <p class="eyebrow">La casa no se impone al lugar</p><p class="opening-quote">Se posa sobre la ladera y deja que el horizonte <em>termine la frase.</em></p><a class="chapter-link" href="concepto.html"><span>02</span><span>La idea de Carae</span><span>↗</span></a>
+    </section>
+    <section class="home-landscape scene" data-scene>
+      <figure class="landscape-frame drift"><img src="../../../assets/vistas_de_dia_balcon.jpg" alt="Vista del mar desde el balcón entre vegetación mediterránea" loading="lazy"><figcaption>La costa, vista desde la casa</figcaption></figure>
+      <div class="landscape-copy"><p class="eyebrow">Entre el verde y el azul</p><h2>Una mirada<br>que <em>se queda.</em></h2><p>Un balcón en sombra, el contorno de la costa y el aire que cambia de color. La casa encuentra su medida en estas cosas sencillas.</p><a class="text-link" href="entorno.html">Seguir el horizonte <span>↗</span></a></div>
+      <span class="measure-mark">— &nbsp; 01: luz de mañana</span>
+    </section>
+    <section class="index-ribbon scene" aria-label="Explorar Villa Carae" data-scene><p class="eyebrow">A tu propio compás</p><div class="ribbon-links"><a href="villa.html"><span>03</span> Jardín y terrazas <b>↗</b></a><a href="habitaciones.html"><span>04</span> Dos habitaciones, dos miradas <b>↗</b></a><a href="experiencias.html"><span>06</span> Días que se alargan <b>↗</b></a></div></section>
+    <section class="home-last scene" data-scene><figure class="last-image reveal-image"><img src="../../../assets/piscina_infiniti_importante_bonita.jpg" alt="Línea de agua que se funde con el horizonte mediterráneo" loading="lazy"></figure><div class="last-copy"><p class="eyebrow">Cuando cae la tarde</p><h2>El horizonte<br>se vuelve <em>cercano.</em></h2><p>Una última luz sobre el agua. Después, el jardín recupera el silencio.</p><a class="text-link" href="villa.html">Descubrir la villa <span>↗</span></a></div></section>
+    <section class="home-contact"><p class="eyebrow">Villa Carae · Mallorca</p><p>Hay lugares que empiezan<br>con una conversación.</p><a href="contacto.html">Ubicación y contacto <span>↗</span></a></section>
+  </main>
+  <footer class="site-footer"><a class="footer-mark" href="index.html">Carae</a><p>Un lugar para volver a mirar.</p><a href="contacto.html">Contacto ↗</a><small>Prototipo editorial · Villa Carae</small></footer>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
+</body>
+</html>
