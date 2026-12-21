@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f3ec" />
+    <title>Habitaciones — Villa Carae</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="page-habitaciones">
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header class="topbar">
+      <a class="wordmark" href="index.html" aria-label="Villa Carae, inicio"
+        >VILLA <i>CARAE</i></a
+      ><button
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <span class="menu-lines"></span
+        ><span class="menu-label">Explorar</span></button
+      ><span class="top-note">Atlanterra · Cádiz</span>
+    </header>
+    <nav id="site-menu" class="menu-panel" aria-hidden="true">
+      <div class="menu-intro">
+        Villa Carae <span>Un lugar junto al Atlántico</span>
+      </div>
+      <div class="menu-links">
+        <a href="concepto.html"><small>01</small>Concepto<b>↗</b></a
+        ><a href="villa.html"><small>02</small>Villa<b>↗</b></a
+        ><a href="habitaciones.html"><small>03</small>Habitaciones<b>↗</b></a
+        ><a href="entorno.html"><small>04</small>Entorno<b>↗</b></a
+        ><a href="experiencias.html"><small>05</small>Experiencias<b>↗</b></a
+        ><a href="contacto.html"><small>06</small>Contacto<b>↗</b></a>
+      </div>
+      <p class="menu-foot">Playa de los Alemanes · Costa de Cádiz</p>
+    </nav>
+    <main>
+      <section class="rooms-opening">
+        <span class="eyebrow">03 / Las habitaciones</span>
+        <h1>Dos estancias.<br /><i>Dos terrazas.</i></h1>
+        <p>
+          Un díptico para mirar cada habitación y su relación con el exterior,
+          en el mismo recorrido.
+        </p>
+      </section>
+      <section class="rooms-diptych">
+        <article class="room room-one">
+          <button
+            class="room-photo"
+            data-gallery="room-one"
+            aria-label="Cambiar imagen de la primera habitación"
+          >
+            <img
+              src="../../../assets/foto_interior_habitacion.jpg"
+              alt="Habitación con cama, escritorio de madera y baño acristalado"
+            /><span>Ver otro detalle ↗</span>
+          </button>
+          <div class="room-meta">
+            <span>Estancia · 01</span><span>01 / 02</span>
+          </div>
+          <h2>La luz entra<br />desde la terraza.</h2>
+          <p>
+            La habitación se abre hacia el exterior; la terraza y la vista
+            forman parte de la estancia.
+          </p>
+          <a class="room-detail" href="#detalles-01"
+            >Explorar detalles <b>↓</b></a
+          >
+        </article>
+        <article class="room room-two">
+          <button
+            class="room-photo"
+            data-gallery="room-two"
+            aria-label="Cambiar imagen de la segunda habitación"
+          >
+            <img
+              src="../../../assets/foto_interior_habitacion_con_vistas_a_exterior.jpg"
+              alt="Dormitorio visto a través de una mampara, con terraza y mar al fondo"
+            /><span>Ver otro detalle ↗</span>
+          </button>
+          <div class="room-meta">
+            <span>Estancia · 02</span><span>02 / 02</span>
+          </div>
+          <h2>El horizonte<br />al otro lado.</h2>
+          <p>
+            El interior se encuadra con el mar y la terraza, manteniendo el
+            paisaje presente.
+          </p>
+          <a class="room-detail" href="#detalles-02"
+            >Explorar detalles <b>↓</b></a
+          >
+        </article>
+      </section>
+      <section class="room-details" id="detalles-01">
+        <div>
+          <span class="eyebrow">01 / Detalle</span>
+          <h2>Materiales<br />de la casa.</h2>
+          <p>
+            La fotografía muestra madera, piedra clara y superficies continuas.
+            Se describe lo visible, sin añadir equipamiento no confirmado.
+          </p>
+        </div>
+        <img
+          src="../../../assets/foto_ducha_habitacion.jpg"
+          alt="Lavabo y ducha de piedra clara con espejo ovalado"
+        />
+      </section>
+      <section class="room-details reverse" id="detalles-02">
+        <div>
+          <span class="eyebrow">02 / Umbral</span>
+          <h2>El exterior<br />enmarca la estancia.</h2>
+          <p>
+            Desde la habitación, la terraza lleva la mirada hasta el paisaje de
+            costa.
+          </p>
+        </div>
+        <img
+          src="../../../assets/vistas_desde_habitacion.jpg"
+          alt="Terraza amueblada y mar vistos desde una habitación"
+        />
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="wordmark" href="index.html">VILLA <i>CARAE</i></a>
+      <p>Una casa abierta a la luz del sur.</p>
+      <div class="foot-links">
+        <a href="concepto.html">Concepto</a
+        ><a href="habitaciones.html">Habitaciones</a
+        ><a href="contacto.html">Contacto</a>
+      </div>
+      <small
+        >Prototipo editorial · La navegación no gestiona reservas ni envía
+        datos.</small
+      >
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
