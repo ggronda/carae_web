@@ -151,3 +151,9 @@ La instrucción de enviar a Backlog cualquier issue con una dependencia externa 
 - EXN-283 confirmó en su workpad anterior la configuración declarada (polling 20 s, capacidad 5) y despacho de otros issues, pero indicó que claims y filtro efectivamente cargado no eran verificables desde ese acceso.
 - EXN-286 volvió a Todo a las 13:16:47 UTC y el log registra su despacho a las 14:17 CET. En esa misma comprobación EXN-287 también fue despachado. La cola, por tanto, tenía trabajo elegible en ese momento; no se afirma que el relevo recurrente de EXN-282 esté terminado.
 - Fuentes: historial y workpads de EXN-286/283 en Linear; `ps -eo pid,lstart,cmd` y eventos filtrados de `log/symphony.log.2`, observados el 22-12-2026 a las 14:20 CET; estado de PR #39. No se inspeccionaron claims ni se modificó el checkout de Symphony.
+
+### Revalidación de elegibilidad · 22-12-2026
+
+En una lectura posterior de solo lectura de `/home/jesus/repos/elixir-carae/log/symphony.log.2`, el runner registró despachos de EXN-283, EXN-286 y EXN-287 entre las 22:36:08 y 22:36:09 CET (21:36:08–09 UTC). Para EXN-287 también registró `Codex session started` a las 22:36:09 CET. El historial de Linear consultado a las 21:37 UTC situaba EXN-287 en Todo, EXN-286 en In Progress y EXN-283 en Todo. Es evidencia nueva de que la cola aceptó issues elegibles después de su reactivación; no confirma que la sesión terminara, que los claims estén sanos o que el filtro efectivo/configuración del runner sea correcto.
+
+En la misma revisión de GitHub, la PR #39 seguía abierta y draft, y `GET /repos/ggronda/carae_web/branches/main/protection` devolvió 404 `Branch not protected`. El bloqueo de merge registrado en el workpad sigue vigente.
