@@ -45,6 +45,12 @@ Una segunda captura, hecha después del push documental, muestra que la capacida
 
 La guía conserva el snapshot anterior como historial y estos son los datos más recientes observados. No reencolar EXN-288 mientras su proceso/sesión siga activo. Preservar los workspaces de EXN-282/284/286/287 y confirmar sus ramas, cambios y PRs antes de cualquier nuevo dispatch.
 
+## Actualización del 22-12-2026, 22:47 CET
+
+El BEAM PID `307943` seguía activo en `pts/5`. El log tenía 2,700,191 bytes a las 22:47:36. A las 22:46:17 el turno 1 de EXN-283 completó normalmente y Symphony inició su continuación; a las 22:47:04 ocurrió lo mismo con EXN-288. EXN-276 completó su sesión a las 22:47:04. El snapshot de procesos a las 22:47:30 encontró dos workers, con cwd EXN-283 y EXN-288.
+
+La secuencia acredita continuaciones normales y liberación/reducción de workers; EXN-288 mantiene una sesión activa. El log sigue sin exponer explícitamente un poll completado ni el mapa de claims/slots. No se reinició el runner ni se modificaron otros issues. GitHub ahora informa `MERGEABLE` para la PR #40 en HEAD `67b65681c6f62ba5b55a81ebf03da80a1c4d0e30`, pero `main` sigue sin protección ni rulesets.
+
 ## Actualización del 22-12-2026, 22:05 CET
 
 El host volvió a ser observable desde el workspace de EXN-288. Esta comprobación fue de solo lectura; no se inspeccionó ni modificó código de Symphony.
