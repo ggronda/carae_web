@@ -14,6 +14,14 @@ El diagnóstico se reanudó desde el app-server del workspace EXN-288. Solo se l
 
 Conclusión actual: el despacho volvió a funcionar tras el arranque observado a las 22:12, con cinco workers concurrentes. Aún faltan la correlación directa de claims/sesiones desde `pts/5`, un ciclo de polling explícito y la configuración aprobada de branch protection para `main`. No se liberó ni reencoló ningún issue y no se alteraron otros estados de Linear.
 
+## Reconciliación de cola del 22-12-2026, 22:16 CET
+
+La consulta posterior de Linear mostró que EXN-282 cambió a `Backlog` a las 22:14:50 CET, después de su dispatch de las 22:12:18. A las 22:15:01 el runner registró `Issue moved to non-active state ... state=Backlog; stopping active agent`; a las 22:15:02 despachó EXN-275, que Linear muestra `In Progress`, `carae-prototype` y sin bloqueantes entrantes incompletos. No fue una transición realizada desde EXN-288. El proceso de EXN-282 ya no aparecía en la inspección de procesos a las 22:16:19.
+
+EXN-267 completó su primer turno a las 22:15:10 y Symphony registró inmediatamente `Continuing agent run`; a las 22:16:19 el proceso seguía vivo. La inspección a esa hora encontró cinco workers con cwd EXN-283, EXN-288, EXN-264, EXN-267 y EXN-275. Linear mantiene 283/264/267/275 en `In Progress`; EXN-282 queda `Backlog`. Las dependencias bloqueantes de 264, 267 y 275 (EXN-235/251/271) aparecen `Done`; EXN-288 no tiene dependencias bloqueantes.
+
+Esta secuencia demuestra observación de cambio de estado, detención del worker no activo y despacho posterior de otro issue, además de continuación normal de EXN-267. Es evidencia de que el runner está reconciliando y reasignando capacidad; no revela el mapa interno de claims. No se cambiaron estados ni se borraron artefactos. Sigue pendiente capturar el dashboard de `pts/5` para ver claims/slots directamente y configurar reglas aprobadas en GitHub para `main`.
+
 ## Actualización del 22-12-2026, 22:05 CET
 
 El host volvió a ser observable desde el workspace de EXN-288. Esta comprobación fue de solo lectura; no se inspeccionó ni modificó código de Symphony.
