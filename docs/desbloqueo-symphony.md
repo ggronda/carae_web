@@ -126,3 +126,41 @@ Inspeccione diff, comentarios generales, hilos inline, decisiones de revisión y
 - Runner observado: `/home/jesus/repos/elixir-carae`; logs rotados bajo `log/symphony.log*`.
 - Repositorio de aplicación: `ggronda/carae_web`; rama protegida esperada: `main` (protección no configurada en la comprobación del 22-12-2026).
 - Fuente de evidencia: log local del runner y workpads de Linear EXN-283/284, contrastados con GitHub. No se copiaron secretos ni payloads de sesión.
+
+## Atribución de los movimientos de EXN-286 · 22-12-2026
+
+### Actor y secuencia verificados
+
+El historial de actividad de Linear atribuye a **Jesús González Gironda** todas las transiciones de estado consultadas. En UTC:
+
+| Hora | Transición | Actor |
+| --- | --- | --- |
+| 13:06:06 | In Progress → Backlog | Jesús González Gironda |
+| 13:07:40 | Backlog → Todo | Jesús González Gironda |
+| 13:08:58 | Todo → In Progress | Jesús González Gironda |
+| 13:11:30 | In Progress → Backlog | Jesús González Gironda |
+| 13:16:47 | Backlog → Todo | Jesús González Gironda |
+
+El workpad de EXN-286, actualizado a las 13:11:29 UTC, ya enumeraba acciones pendientes del operador (diagnóstico del timeout del runner, claims/filtro y protección de `main`) y decía que, si un servicio externo o el operador debía actuar, el issue debía pasar a Backlog. La secuencia es compatible con esa instrucción y con una reactivación manual mientras persistían los bloqueos. Linear acredita al actor, pero no registra el motivo de cada cambio; por tanto, el motivo exacto es una inferencia, no un hecho demostrado.
+
+### Qué hizo Symphony y qué no demuestra
+
+El log rotado `/home/jesus/repos/elixir-carae/log/symphony.log.2` anota `Issue moved to non-active state ... state=Backlog; stopping active agent` a las 14:06:10 y 14:11:38 CET. Esto confirma que el runner observó Backlog y detuvo la sesión activa. No atribuye el cambio de estado a Symphony ni muestra una regla que lo haya efectuado. La atribución de Linear identifica a la persona que hizo ambas transiciones.
+
+Más tarde, el mismo log registra despacho de EXN-286, EXN-287 y EXN-288 a las 14:17 CET. Para EXN-287, un primer intento se detuvo por timeout de 60 s del hook `after_create`; el reintento empezó a las 14:18:14 y la sesión Codex comenzó a las 14:19:05. El proceso BEAM seguía presente en la comprobación de las 14:20 CET. Esto demuestra actividad y elegibilidad observadas en ese ciclo, no que claims persistidos, filtro cargado o ciclos futuros estén sanos.
+
+### Ajuste de procedimiento
+
+La instrucción de enviar a Backlog cualquier issue con una dependencia externa puede aplazar también el trabajo urgente que sí puede continuar, como reconciliar evidencia y mantener su guía actualizada. Para issues urgentes, registrar la acción externa, responsable e impacto en `Blockers`, pero mantener la parte ejecutable elegible en Todo (o activa mientras se trabaja). Usar Backlog solo cuando el issue completo no pueda avanzar hasta que se resuelva esa acción. Al retomarlo, confirmar el blocker contra la evidencia actual antes de volver a aplazarlo. Este criterio quedó incorporado en `AGENTS.md` de este repositorio; no cambia la configuración ni el código de Symphony.
+
+### Coordinación y fuentes
+
+- EXN-283 confirmó en su workpad anterior la configuración declarada (polling 20 s, capacidad 5) y despacho de otros issues, pero indicó que claims y filtro efectivamente cargado no eran verificables desde ese acceso.
+- EXN-286 volvió a Todo a las 13:16:47 UTC y el log registra su despacho a las 14:17 CET. En esa misma comprobación EXN-287 también fue despachado. La cola, por tanto, tenía trabajo elegible en ese momento; no se afirma que el relevo recurrente de EXN-282 esté terminado.
+- Fuentes: historial y workpads de EXN-286/283 en Linear; `ps -eo pid,lstart,cmd` y eventos filtrados de `log/symphony.log.2`, observados el 22-12-2026 a las 14:20 CET; estado de PR #39. No se inspeccionaron claims ni se modificó el checkout de Symphony.
+
+### Revalidación de elegibilidad · 22-12-2026
+
+En una lectura posterior de solo lectura de `/home/jesus/repos/elixir-carae/log/symphony.log.2`, el runner registró despachos de EXN-283, EXN-286 y EXN-287 entre las 22:36:08 y 22:36:09 CET (21:36:08–09 UTC). Para EXN-287 también registró `Codex session started` a las 22:36:09 CET. El historial de Linear consultado a las 21:37 UTC situaba EXN-287 en Todo, EXN-286 en In Progress y EXN-283 en Todo. Es evidencia nueva de que la cola aceptó issues elegibles después de su reactivación; no confirma que la sesión terminara, que los claims estén sanos o que el filtro efectivo/configuración del runner sea correcto.
+
+En la misma revisión de GitHub, la PR #39 seguía abierta y draft, y `GET /repos/ggronda/carae_web/branches/main/protection` devolvió 404 `Branch not protected`. El bloqueo de merge registrado en el workpad sigue vigente.
