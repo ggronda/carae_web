@@ -68,6 +68,8 @@ No se reencolaron los otros mantenimientos: sus workpads registran bloqueos o co
 
 El log registró que la sesión de EXN-288 terminó normalmente su turno 2 a las 22:52:07, Symphony inició la continuación e informó una nueva sesión a las 22:52:07. El proceso Codex de EXN-288 seguía vivo en el snapshot siguiente; el BEAM PID `307943` permanece en `pts/5`. Esto confirma continuidad real de desarrollo en el issue, sin demostrar polling estable ni revelar el estado interno de slots/claims.
 
+A las 22:55:25 el turno 3 de EXN-288 también terminó normalmente; Symphony inició el turno 4 y registró su nueva sesión (`01a29fb2-bba4-7391-838a-486fcb902531-01a29fc0-8b55-76b2-ad41-8c6185eae1dc`). El log seguía creciendo a las 22:55:34. Linear mantiene EXN-288 en `In Progress`. No hay cambios nuevos en protección de `main`; la evidencia del proceso no sustituye la captura del dashboard de claims/polling.
+
 ## Actualización del 22-12-2026, 22:05 CET
 
 El host volvió a ser observable desde el workspace de EXN-288. Esta comprobación fue de solo lectura; no se inspeccionó ni modificó código de Symphony.
