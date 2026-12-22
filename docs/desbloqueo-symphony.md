@@ -13,11 +13,18 @@ Comprobado a las 13:59–14:01 CET:
 - El estado de Linear contrastado en esta incidencia dejó EXN-283 en In Progress, EXN-284 en Backlog, EXN-282 en Todo, EXN-261 en Backlog, EXN-276 en Todo y EXN-264/267/275/277 en In Progress. Los workpads de EXN-283/284 registran cambios sin publicar en los workspaces; se deben preservar.
 - GitHub: la lista de PR abiertas mostró solo #35 (EXN-282, draft). `GET /branches/main/protection` devolvió 404 “Branch not protected” y `/rulesets` devolvió 0. No hay protección de `main` que permita afirmar que una PR mergeada siguió un merge protegido.
 
+### Revisión al retomar EXN-286, 15:10 CET
+
+- Había un proceso `beam.smp` (PID `276880`, cwd `/home/jesus/repos/elixir-carae`) y el log `symphony.log.2` se actualizó a las 15:09. Las últimas líneas filtradas muestran despacho y arranque de EXN-288 a las 15:09:59, seguido de agotamiento de presupuesto a los 222 ms. Esto prueba actividad del runner, pero no recuperación sostenida ni progreso de Carae.
+- En Linear, EXN-282 ya figuraba `In Progress` (el snapshot anterior decía `Todo`); EXN-283 `In Progress`, EXN-284 `Backlog`, EXN-261 `Backlog`, EXN-276 `Todo` y EXN-264/267/275/277 `In Progress`.
+- Los nueve workspaces revisados seguían presentes. EXN-261, 264, 267, 275, 276, 277 y 283 tienen archivos sin seguimiento; sus ramas y artefactos deben preservarse. EXN-282 estaba limpio en `codex/exn-282-queue-handoff`; EXN-284 estaba limpio en `main`. No se hizo limpieza ni reencolado.
+- Claims, sesiones activas completas y filtro cargado siguen sin poder verificarse desde este acceso. No se puede concluir que un issue `In Progress` sin línea reciente sea huérfano.
+
 ### Confirmado y pendiente de confirmar
 
 | Estado | Hallazgo |
 | --- | --- |
-| Confirmado | Timeout de `WorkflowStore.settings` que terminó el `Orchestrator`; presupuestos de ejecución agotados en varios issues; proceso BEAM y la sesión Codex de EXN-286 vivos al observarlos. |
+| Confirmado | Timeout de `WorkflowStore.settings` que terminó el `Orchestrator`; presupuestos de ejecución agotados en varios issues; proceso BEAM y la sesión Codex de EXN-286 vivos al observarlos. A las 15:10, el runner seguía activo y EXN-288 volvió a agotar su presupuesto a los 222 ms. |
 | Confirmado | `main` sin branch protection ni rulesets en GitHub en la comprobación indicada. No saltarse esta carencia ni mergear como si hubiera protección. |
 | No confirmado | La causa raíz del timeout, si Linear/GitHub tuvo un error de API transitorio, si el poller había recuperado sus ciclos después del timeout y qué claims persistían en el almacén. |
 | No confirmado | El filtro efectivo cargado por la instancia. El `WORKFLOW.md` inspeccionado en `/home/jesus/repos/symphony/elixir/` tenía modificaciones locales; sus valores por sí solos no prueban qué configuración usa el proceso. |
