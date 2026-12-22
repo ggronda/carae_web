@@ -1,0 +1,62 @@
+# EXN-288 · Estado del runner y relevo para operador
+
+Snapshot de diagnóstico del 22-12-2026 (CET). Se inspeccionaron procesos y logs en solo lectura. No se modificó ni reinició el checkout de Symphony y no se liberó ningún claim.
+
+## Evidencia observada
+
+- El runner BEAM `158001` seguía activo en `/home/jesus/repos/elixir-carae`; su proceso padre era `make run-symphony`. Los logs estaban rotados en `log/symphony.log.1` y `log/symphony.log.2`. El directorio `.git` de esa ruta está vacío, por lo que `git -C /home/jesus/repos/elixir-carae status` falla con `not a git repository`. No se pudo comprobar desde aquí el commit ni el estado de ese checkout.
+- Existe otro checkout Git en `/home/jesus/repos/symphony` (rama `main`, tres commits por delante de `origin/main`) con 11 archivos versionados modificados y archivos nuevos en budgets/tests/reports. Su `WORKFLOW.md` y `orchestrator.ex` no son idénticos a los del directorio desde donde corre el BEAM. No se editaron ni copiaron archivos entre ambos; preserve los cambios locales y confirme qué revisión debe desplegarse.
+- El proceso conserva `LINEAR_PROJECT_SLUG=carae-web-4ce7d63b0acb`. El `WORKFLOW.md` desde el que se lanzó configura la etiqueta `carae-prototype`, estados activos Todo/In Progress/In Review/Merging, intervalo de polling de 20 s y máximo de cinco agentes. Esto verifica los valores de entrada en disco y entorno; no expone el contador de slots ni la lista de claims de la instancia.
+- Se confirmó ejecución real y continuación: EXN-288 se despachó a las 14:17:04; los turnos 1, 2 y 3 terminaron normalmente a las 14:27:12, 14:30:40 y 14:32:40. Symphony registró `Continuing agent run` tras cada cierre e inició el turno 4 a las 14:32:41, sesión `01a29de6-e3e5-75d2-a7d5-df3fc2aaff62-01a29df4-449b-7c32-84e2-fe325aa574c4`. Al actualizar este snapshot el turno 4 sigue activo. EXN-288 no está huérfano ni debe reencolarse; la continuación no acredita cuántos slots libres hay ni estabilidad sostenida del poller.
+- En la inspección de las 14:29 CET, `ps` mostró un proceso `codex ... app-server` bajo el runner. El recuento de procesos no identifica por sí mismo el issue asociado ni equivale al número de claims/slots ocupados.
+- `ss -ltnp` no mostró sockets TCP propiedad de BEAM/Symphony; no hay una API HTTP local observable desde la que consultar el snapshot actual.
+- Los logs rotados contienen 13 terminaciones del `Orchestrator`, todas por el mismo timeout de 5 s en `GenServer.call(SymphonyElixir.WorkflowStore, :settings, 5000)`: 20-12 a las 22:11, 22:16, 22:25 y 22:26; 21-12 a las 14:43, 14:45, 15:12 y 15:19; 22-12 a las 11:11, 11:23, 11:36, 12:50 y 12:55 CET. La última es a las 12:55; no aparece otra en los logs disponibles después. En el evento de las 12:55 el estado mostraba `max_concurrent_agents: 5`, un poll en curso y tareas registradas; no prueba la capacidad libre actual.
+- La lectura del código en el mismo directorio desde donde se lanzó el runner muestra que `running` y `claimed` viven en el estado en memoria del `Orchestrator`. `AgentRuntimeSupervisor` agrupa `Task.Supervisor` y `Orchestrator` con estrategia `:one_for_all`; una caída del `Orchestrator` reinicia también el supervisor de tareas y reconstruye el conjunto de claims. No aparece un almacén persistente de claims en ese flujo. Los workspaces son directorios separados: hay que comprobar sus archivos antes de permitir un despacho nuevo. No se encontró una vista accesible del estado actual en memoria; por eso el número actual de slots ocupados sigue sin verificarse.
+- También aparecen agotamientos de presupuesto/reintentos de EXN-282, 283, 264, 267, 275, 276 y 277, y un timeout de `after_create` para EXN-287. No tomar esos eventos como trabajo completado.
+- Linear confirma EXN-288 en In Progress, etiqueta `carae-prototype`, sin relaciones bloqueantes. En el proyecto también siguen activos EXN-287, 283, 277, 275, 267 y 264; EXN-282/276/286 están en Todo; EXN-284/261 en Backlog. No se cambiaron sus estados.
+- GitHub muestra PR #39 (EXN-286) abierta, sin comentarios, revisiones ni checks reportados, y PR #35 (EXN-282) abierta en draft. `GET /branches/main/protection` devuelve 404 `Branch not protected`; la lista de rulesets está vacía. No se puede afirmar que un merge actual esté protegido.
+
+## Comandos de solo lectura
+
+Ejecutar en el host del runner. Los PID y nombres de log rotado cambian; localizar los actuales antes de usarlos.
+
+```sh
+ps -eo pid,ppid,stat,etimes,args | rg 'make run-symphony|./bin/symphony'
+runner_pid=$(pgrep -n -f '^./bin/symphony')
+readlink "/proc/$runner_pid/cwd"
+ps -eo pid,ppid,stat,etimes,args | rg 'beam.smp|codex.*app-server|erl_child_setup'
+ss -ltnp | rg 'beam|symphony'
+ls -lt /home/jesus/repos/elixir-carae/log/symphony.log*
+latest_log=$(ls -t /home/jesus/repos/elixir-carae/log/symphony.log.[0-9]* | head -n 1)
+tail -F "$latest_log" | rg --line-buffered 'Dispatching issue|Codex session (started|completed)|Orchestrator terminating|execution budget exhausted|Issue budget exhausted|Workspace hook timed out'
+```
+
+Para revisar un issue concreto sin imprimir el flujo de tokens de Codex:
+
+```sh
+rg -n 'issue_identifier=EXN-288|issue_id=fbcd8615-b77a-4738-8042-3d2384fb5deb' /home/jesus/repos/elixir-carae/log/symphony.log*
+```
+
+Comprobar el workspace y la protección de GitHub sin cambiar nada:
+
+```sh
+git -C /home/jesus/code/symphony-workspaces/elixir-carae/EXN-288 status --short --branch
+git -C /home/jesus/code/symphony-workspaces/elixir-carae/EXN-288 log -1 --format='%H %s'
+git -C /home/jesus/repos/symphony status --short --branch
+cmp -s /home/jesus/repos/elixir-carae/lib/symphony_elixir/orchestrator.ex /home/jesus/repos/symphony/elixir/lib/symphony_elixir/orchestrator.ex; printf 'orchestrator cmp exit=%s (0 identical, 1 different)\n' "$?"
+gh pr list --repo ggronda/carae_web --state open --json number,title,headRefName,isDraft,url
+gh api repos/ggronda/carae_web/branches/main/protection
+gh api repos/ggronda/carae_web/rulesets --jq '.[].name'
+```
+
+## Acción pendiente del operador
+
+El checkout visible del runner no tiene metadatos Git y no está disponible un dashboard o interfaz soportada de claims/slots. Por eso no es seguro determinar desde este workspace qué otros issues conservan claim o cuántos slots están ocupados. El operador debe:
+
+1. En la vista operativa ya instalada, capturar el snapshot actual de `running`, slots disponibles, sesión asociada y último polling/error. Los claims son memoria del `Orchestrator`; no buscar ni borrar filas de una base de datos no documentada.
+2. Verificar que hay una sola instancia BEAM y contrastar cada worker actual con sesión, workspace, rama/HEAD, archivos y PR. Mantener el workspace de todo trabajo sin publicar.
+3. No reencolar EXN-288 mientras su sesión actual siga activa. Reencolar otro issue solo después de comprobar que terminó tanto sesión como claim; restaurar un solo issue y observar un ciclo de 20 s y un despacho antes de continuar.
+4. Diagnosticar por qué `WorkflowStore.settings` excedió el timeout y confirmar un ciclo de polling estable. No reiniciar ni editar la instancia en ejecución hasta identificar su mecanismo de supervisión y confirmar que las sesiones están preservadas.
+5. Configurar y verificar las protecciones aprobadas para `main` antes de usar el flujo de merge protegido. Las PR #39 y #35 son mantenimientos relacionados; #39 ya contiene una guía general de recuperación y permanece abierta. Integrar este snapshot en esa guía al resolver ambas PRs, preservando la auditoría de cada issue.
+
+No se ejecutó ninguna mutación de estado, claim, proceso o PR. La causa del timeout y la capacidad libre actual quedan pendientes de la vista operativa del host.
