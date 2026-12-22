@@ -64,6 +64,10 @@ Se revisaron en solo lectura Linear, los workpads de EXN-282/284/286/287 y los w
 
 No se reencolaron los otros mantenimientos: sus workpads registran bloqueos o condiciones de reanudación explícitos, y las PRs/workspaces conservan su trabajo publicado. El único issue que este workspace reactiva y atiende es EXN-288. La protección de `main` y el dashboard actual siguen siendo acciones del operador.
 
+## Continuación de EXN-288 del 22-12-2026, 22:52 CET
+
+El log registró que la sesión de EXN-288 terminó normalmente su turno 2 a las 22:52:07, Symphony inició la continuación e informó una nueva sesión a las 22:52:07. El proceso Codex de EXN-288 seguía vivo en el snapshot siguiente; el BEAM PID `307943` permanece en `pts/5`. Esto confirma continuidad real de desarrollo en el issue, sin demostrar polling estable ni revelar el estado interno de slots/claims.
+
 ## Actualización del 22-12-2026, 22:05 CET
 
 El host volvió a ser observable desde el workspace de EXN-288. Esta comprobación fue de solo lectura; no se inspeccionó ni modificó código de Symphony.
