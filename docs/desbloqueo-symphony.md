@@ -1,6 +1,6 @@
 # EXN-288 · Estado del runner y relevo para operador
 
-Snapshot de diagnóstico actualizado el 22-12-2026 a las 15:09 CET. Se inspeccionaron procesos y logs en solo lectura. No se modificó ni reinició el checkout de Symphony y no se liberó ningún claim.
+Diagnóstico iniciado el 22-12-2026 a las 15:09 CET; las observaciones posteriores se fechan en cada sección. No se modificó ni reinició el checkout de Symphony ni se liberó ningún claim.
 
 ## Actualización del 22-12-2026, 22:14 CET
 
@@ -21,6 +21,18 @@ La consulta posterior de Linear mostró que EXN-282 cambió a `Backlog` a las 22
 EXN-267 completó su primer turno a las 22:15:10 y Symphony registró inmediatamente `Continuing agent run`; a las 22:16:19 el proceso seguía vivo. La inspección a esa hora encontró cinco workers con cwd EXN-283, EXN-288, EXN-264, EXN-267 y EXN-275. Linear mantiene 283/264/267/275 en `In Progress`; EXN-282 queda `Backlog`. Las dependencias bloqueantes de 264, 267 y 275 (EXN-235/251/271) aparecen `Done`; EXN-288 no tiene dependencias bloqueantes.
 
 Esta secuencia demuestra observación de cambio de estado, detención del worker no activo y despacho posterior de otro issue, además de continuación normal de EXN-267. Es evidencia de que el runner está reconciliando y reasignando capacidad; no revela el mapa interno de claims. No se cambiaron estados ni se borraron artefactos. Sigue pendiente capturar el dashboard de `pts/5` para ver claims/slots directamente y configurar reglas aprobadas en GitHub para `main`.
+
+## Actualización del 22-12-2026, 22:41 CET
+
+Desde el app-server de EXN-288 se observó el runner en solo lectura. La única mutación de estado de esta reanudación fue devolver EXN-288 a `In Progress`, porque Linear lo presentaba en `Todo` al comenzar; no se tocó el checkout de Symphony ni se modificaron claims.
+
+- Hay un solo proceso `./bin/symphony`: PID `307943`, iniciado a las 22:36:05 CET por `make run-symphony`, asociado a `pts/5`; su stdout apunta a `/dev/pts/5`. No se encontró listener TCP de BEAM/Symphony. El log `/home/jesus/repos/elixir-carae/log/symphony.log.2` avanzaba y tenía 2,362,724 bytes a las 22:41:24.
+- El runner despachó EXN-282/283/284/286/287 a las 22:36:08–22:36:09 e inició sesiones para los cinco. A las 22:40:15 observó EXN-287 en Backlog y registró que detenía su agente. Al restaurar EXN-288 a `In Progress`, despachó su attempt 4/retry 0 a las 22:40:20 y registró inicio de sesión a las 22:40:21 (`01a29fb2-bba4-7391-838a-486fcb902531-01a29fb2-be2a-7e92-9190-bb6bc1b262fe`).
+- A las 22:40:56 se observaron cinco procesos Codex con cwd EXN-282, EXN-283, EXN-284, EXN-286 y EXN-288. Cuatro databan de 22:36:07–22:36:08; EXN-288 databa de 22:40:19. Esto confirma cinco workers vivos frente al máximo configurado de cinco, pero no demuestra directamente que los cinco claims sigan sanos ni cuántos slots reporta el Orchestrator.
+- Linear consultado a las 22:41 mantiene EXN-282/283/284/286/288 en `In Progress` con `carae-prototype`; EXN-287 está en `Backlog`. EXN-288 no tiene bloqueantes entrantes. El log actual muestra dispatch e inicio de sesiones, pero la búsqueda en el extracto posterior al arranque no encontró un evento explícito de poll completado ni de `WorkflowStore.settings`. Por tanto, todavía no se declara estable el polling ni resuelto el timeout histórico.
+- GitHub mantiene la PR #40 abierta, no draft y `MERGEABLE`, sobre HEAD `a1c252b43e948ae826d81792d50f83525bee7b70`; no hay comentarios, reviews ni checks reportados. `GET /branches/main/protection` devuelve 404 `Branch not protected`; rulesets está vacío. El diff de la PR contiene únicamente `docs/desbloqueo-symphony.md`.
+
+Conclusión: el despacho y la capacidad de cinco agentes están activos y se observó reconciliación al detener EXN-287 tras su cambio a Backlog. La sesión de EXN-288 está activa, así que no debe reencolarse. Claims internos, resultado del polling, causa del timeout y merge protegido siguen sin evidencia suficiente. La transición de EXN-288 a `In Progress` corrige el estado que Linear presentaba al iniciar esta ejecución y no altera otros issues.
 
 ## Actualización del 22-12-2026, 22:05 CET
 
@@ -104,10 +116,10 @@ gh api repos/ggronda/carae_web/rulesets --jq '.[].name'
 
 El checkout visible del runner no tiene metadatos Git y no está disponible un dashboard o interfaz soportada de claims/slots. Por eso no es seguro determinar desde este workspace qué otros issues conservan claim o cuántos slots están ocupados. El operador debe:
 
-1. Localizar la salida/dash del BEAM actual (snapshot: PID `276880`, sin TTY; stdout apunta a un socket) y capturar el snapshot actual de `running`, slots disponibles, sesión asociada y último polling/error. La terminal `pts/7` anotada en el snapshot histórico no corresponde al PID observado ahora. Los claims son memoria del `Orchestrator`; no buscar ni borrar filas de una base de datos no documentada. Confirmar el destino de la sesión iniciada a las 14:32:41 y el motivo del BEAM activo desde las 14:37:25 en el registro histórico, y aclarar si el PID actual es su continuación o un nuevo arranque.
+1. Abrir la terminal existente `pts/5` del BEAM PID `307943` y registrar el snapshot de `running`, slots libres/ocupados, sesión asociada y último polling/error. Los claims son memoria del `Orchestrator`; no buscar ni borrar filas de una base de datos no documentada. Correlacionar el dashboard con los cinco cwd observados (EXN-282/283/284/286/288) y las sesiones de los logs. Los PIDs cambian; repetir `ps` y `readlink` antes de actuar.
 2. Verificar que hay una sola instancia BEAM y contrastar cada worker actual con sesión, workspace, rama/HEAD, archivos y PR. Mantener el workspace de todo trabajo sin publicar.
 3. No reencolar EXN-288 mientras su sesión actual siga activa. Reencolar otro issue solo después de comprobar que terminó tanto sesión como claim; restaurar un solo issue y observar un ciclo de 20 s y un despacho antes de continuar.
-4. Diagnosticar por qué `WorkflowStore.settings` excedió el timeout y confirmar al menos un ciclo de polling estable en la instancia actual. El proceso de esta sesión no tiene log fresco ni endpoint HTTP. No reiniciar ni editar la instancia en ejecución hasta identificar su mecanismo de supervisión y confirmar que las sesiones están preservadas.
+4. Diagnosticar por qué `WorkflowStore.settings` excedió el timeout y confirmar al menos un ciclo de polling estable en la instancia actual. El proceso de esta sesión no puede capturar la salida de `pts/5`; el log avanza, pero no registra explícitamente el poll completado. No reiniciar ni editar la instancia en ejecución hasta identificar su mecanismo de supervisión y confirmar que las sesiones están preservadas.
 5. Configurar y verificar las protecciones aprobadas para `main` antes de usar el flujo de merge protegido. Las PR #39, #35 y #41 son mantenimientos relacionados y siguen draft; #39 ya contiene una guía de recuperación. Integrar este snapshot en la guía común al coordinar esas PRs, preservando la auditoría de cada issue.
 
-No se ejecutó ninguna mutación de estado, claim, proceso o PR. La causa del timeout, el destino de la sesión anterior, la capacidad libre actual y la estabilidad del polling quedan pendientes de la vista operativa del host. La PR #40 está abierta y mergeable, sin reviews/comentarios ni checks reportados; `main` sigue sin protección ni rulesets. No está lista para merge protegido.
+No se ejecutó ninguna mutación de claim, proceso o PR. EXN-288 se movió de `Todo` a `In Progress` tras comprobar el estado inicial y volvió a despacharse. La causa del timeout, claims exactos, capacidad libre y estabilidad del polling siguen pendientes de la vista operativa de `pts/5`. La PR #40 está abierta y mergeable, sin reviews/comentarios ni checks reportados; `main` sigue sin protección ni rulesets. No está lista para merge protegido.
