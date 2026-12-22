@@ -34,6 +34,16 @@ Desde el app-server de EXN-288 se observó el runner en solo lectura. La única 
 
 Conclusión: el despacho y la capacidad de cinco agentes están activos y se observó reconciliación al detener EXN-287 tras su cambio a Backlog. La sesión de EXN-288 está activa, así que no debe reencolarse. Claims internos, resultado del polling, causa del timeout y merge protegido siguen sin evidencia suficiente. La transición de EXN-288 a `In Progress` corrige el estado que Linear presentaba al iniciar esta ejecución y no altera otros issues.
 
+## Reconciliación de cola del 22-12-2026, 22:43 CET
+
+Una segunda captura, hecha después del push documental, muestra que la capacidad volvió a cambiar. El log avanzó a 2,465,791 bytes a las 22:43:12. El BEAM sigue siendo PID `307943` en `pts/5`.
+
+- A las 22:42:35 se completó la sesión de EXN-286. A las 22:42:41 Symphony observó EXN-282 y EXN-284 en `Backlog` y registró que detenía ambos agentes. A las 22:42:42 despachó EXN-276 (attempt 2/retry 0) e inició su sesión a las 22:42:42.
+- La captura de procesos posterior encontró tres `app-server` con cwd EXN-283, EXN-288 y EXN-276. Linear consultado a las 22:43 muestra EXN-282/284/286/287 en `Backlog`, EXN-283/288 en `In Progress` y EXN-276 en `Todo`. No atribuyo esas transiciones a EXN-288 ni infiero el estado interno de claims a partir del conteo de procesos.
+- La caída de cinco a tres procesos coincide con finalizaciones/cambios a `Backlog` observados en el log, y el runner reasignó al menos una capacidad a EXN-276. Es evidencia adicional de reasignación. No hay evento explícito de poll completado en el tramo consultado ni vista del mapa `running`/slots; no se declara resuelto el polling ni calculada la capacidad libre interna.
+
+La guía conserva el snapshot anterior como historial y estos son los datos más recientes observados. No reencolar EXN-288 mientras su proceso/sesión siga activo. Preservar los workspaces de EXN-282/284/286/287 y confirmar sus ramas, cambios y PRs antes de cualquier nuevo dispatch.
+
 ## Actualización del 22-12-2026, 22:05 CET
 
 El host volvió a ser observable desde el workspace de EXN-288. Esta comprobación fue de solo lectura; no se inspeccionó ni modificó código de Symphony.
@@ -116,7 +126,7 @@ gh api repos/ggronda/carae_web/rulesets --jq '.[].name'
 
 El checkout visible del runner no tiene metadatos Git y no está disponible un dashboard o interfaz soportada de claims/slots. Por eso no es seguro determinar desde este workspace qué otros issues conservan claim o cuántos slots están ocupados. El operador debe:
 
-1. Abrir la terminal existente `pts/5` del BEAM PID `307943` y registrar el snapshot de `running`, slots libres/ocupados, sesión asociada y último polling/error. Los claims son memoria del `Orchestrator`; no buscar ni borrar filas de una base de datos no documentada. Correlacionar el dashboard con los cinco cwd observados (EXN-282/283/284/286/288) y las sesiones de los logs. Los PIDs cambian; repetir `ps` y `readlink` antes de actuar.
+1. Abrir la terminal existente `pts/5` del BEAM PID `307943` y registrar el snapshot de `running`, slots libres/ocupados, sesión asociada y último polling/error. Los claims son memoria del `Orchestrator`; no buscar ni borrar filas de una base de datos no documentada. Correlacionar el dashboard con los tres cwd observados más recientemente (EXN-283/288/276) y las sesiones de los logs. Los PIDs cambian; repetir `ps` y `readlink` antes de actuar.
 2. Verificar que hay una sola instancia BEAM y contrastar cada worker actual con sesión, workspace, rama/HEAD, archivos y PR. Mantener el workspace de todo trabajo sin publicar.
 3. No reencolar EXN-288 mientras su sesión actual siga activa. Reencolar otro issue solo después de comprobar que terminó tanto sesión como claim; restaurar un solo issue y observar un ciclo de 20 s y un despacho antes de continuar.
 4. Diagnosticar por qué `WorkflowStore.settings` excedió el timeout y confirmar al menos un ciclo de polling estable en la instancia actual. El proceso de esta sesión no puede capturar la salida de `pts/5`; el log avanza, pero no registra explícitamente el poll completado. No reiniciar ni editar la instancia en ejecución hasta identificar su mecanismo de supervisión y confirmar que las sesiones están preservadas.
