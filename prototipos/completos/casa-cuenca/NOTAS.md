@@ -8,7 +8,7 @@
 
 ## Medios y tipografía
 
-- Fotografías Carae desde `assets/` del repositorio. Selección orientada por `docs/assets-inventory.md`: fachada, escalera, jardín, piscina, habitaciones, terrazas y vistas. El inventario no registra titularidad ni permisos de publicación; confirmar autorización antes de distribuir.
+- Fotografías Carae desde `assets/` del repositorio. Selección orientada por `docs/assets-inventory.md`: fachada, escalera, jardín, piscina, habitaciones, terrazas y vistas. El inventario general no registra titularidad ni permisos; el propietario confirmó en Linear que las fotos usadas son suyas y autorizó incluirlas en este repositorio público y en una PR. No autorizó desplegar el sitio.
 - Libre Caslon Text variable y Work Sans variable, empaquetadas en `fonts/` con avisos SIL Open Font License 1.1. Fuentes: [Libre Caslon Text](https://github.com/google/fonts/tree/main/ofl/librecaslontext) y [Work Sans](https://github.com/google/fonts/tree/main/ofl/worksans). No hay descarga desde CDN.
 
 ## Movimiento e interacción
@@ -27,9 +27,10 @@
 - Capturas de página completa por ruta en `capturas/` para escritorio (1440 px) y móvil (390 px). `recorrido.webm` registra menú, paso a villa, entrada a habitaciones y avance de galería.
 - Playwright CLI rechazó explícitamente `file:///…` con `Access to "file:" protocol is blocked`. Esta interfaz no permite verificar apertura directa `file://`; el workspace sirvió todas las rutas desde HTTP local. El sitio usa HTML, CSS, JS, fuentes y medios locales.
 
-## Pendiente antes de publicar
+## Derechos y publicación
 
-- `docs/assets-inventory.md` indica que no constan permisos de publicación para las fotografías. La rama remota del repositorio es pública; confirmar la autorización de las imágenes antes de subir la PR y distribuir el prototipo. Las fuentes tipográficas sí incluyen sus avisos SIL OFL locales.
+- La autorización del propietario cubre las fotos incluidas, el repositorio público y esta PR. No cubre el despliegue o publicación del sitio web.
+- Las fuentes tipográficas incluyen sus avisos SIL OFL locales.
 
 ## Apertura
 

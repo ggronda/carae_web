@@ -17,7 +17,7 @@ Abre `index.html` en un navegador moderno. No necesita servidor, instalación, C
 
 ## Medios y derechos
 
-Las imágenes se enlazan mediante rutas relativas a `../../../assets/`, desde el inventario existente del repositorio. Sus descripciones y limitaciones están en `docs/assets-inventory.md`. El inventario no registra titularidad ni permisos de publicación; este prototipo no los presenta como confirmados. Confirmar autorización antes de distribuir las fotos.
+Las imágenes se enlazan mediante rutas relativas a `../../../assets/`, desde el inventario existente del repositorio. Sus descripciones y limitaciones están en `docs/assets-inventory.md`. El propietario confirmó que las fotografías usadas son suyas y autorizó incluirlas en el repositorio público y en esta PR; no autorizó el despliegue del sitio.
 
 ## Evidencia
 
