@@ -144,7 +144,7 @@ Más tarde, el mismo log registra despacho de EXN-286, EXN-287 y EXN-288 a las 1
 
 ### Ajuste de procedimiento
 
-La instrucción de enviar a Backlog cualquier issue con una dependencia externa puede aplazar también el trabajo urgente que sí puede continuar, como reconciliar evidencia y mantener su guía actualizada. Para issues urgentes, registrar la acción externa, responsable e impacto en `Blockers`, pero mantener la parte ejecutable elegible en Todo (o activa mientras se trabaja). Usar Backlog solo cuando el issue completo no pueda avanzar hasta que se resuelva esa acción. Al retomarlo, confirmar el blocker contra la evidencia actual antes de volver a aplazarlo. Este ajuste es de procedimiento: no cambia la configuración ni el código de Symphony.
+La instrucción de enviar a Backlog cualquier issue con una dependencia externa puede aplazar también el trabajo urgente que sí puede continuar, como reconciliar evidencia y mantener su guía actualizada. Para issues urgentes, registrar la acción externa, responsable e impacto en `Blockers`, pero mantener la parte ejecutable elegible en Todo (o activa mientras se trabaja). Usar Backlog solo cuando el issue completo no pueda avanzar hasta que se resuelva esa acción. Al retomarlo, confirmar el blocker contra la evidencia actual antes de volver a aplazarlo. Este criterio quedó incorporado en `AGENTS.md` de este repositorio; no cambia la configuración ni el código de Symphony.
 
 ### Coordinación y fuentes
 
