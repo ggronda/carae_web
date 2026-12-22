@@ -18,7 +18,7 @@ El sitio usa enlaces relativos y no requiere build, JavaScript externo ni conexi
 python3 -m http.server 8899 --bind 127.0.0.1
 ```
 
-Abre `http://127.0.0.1:8899/prototipos/completos/nolan-omura/index.html`. Playwright CLI bloquea la navegación `file://` por política, por lo que la apertura directa desde el archivo no quedó verificada en esta sesión. El HTML conserva referencias locales relativas para abrirlo con un navegador del sistema.
+Abre `http://127.0.0.1:8899/prototipos/completos/nolan-omura/index.html`. La entrada también se abrió directamente con Chromium en `file://`; la portada resultante está en `output/playwright/validated-file-inicio-1440x1000.png`. Playwright CLI bloquea ese protocolo, así que las interacciones se comprobaron por HTTP local. El HTML conserva referencias relativas a medios y fuentes.
 
 ## Medios y tipografía
 
@@ -30,6 +30,6 @@ Abre `http://127.0.0.1:8899/prototipos/completos/nolan-omura/index.html`. Playwr
 
 - Capas de scroll medidas (hasta ±18 px en escritorio y menos en móvil), reveal/recorte al entrar en capítulos, progreso del índice, menú por capas y galería navegable.
 - Revisión en Chromium local el 22-12-2026: escritorio 1440 × 1000 y móvil 390 × 844. Los siete capítulos y sus imágenes cargaron, los anchors internos resolvieron, Cormorant e Inter se cargaron localmente, y la consola no registró errores ni avisos. `document.documentElement.scrollWidth` fue 390 px en móvil. Menú, navegación a Habitaciones, botones y flecha de teclado de la galería, control de movimiento y emulación de `prefers-reduced-motion` se ejecutaron.
-- Capturas de capítulos en escritorio y móvil, portada, estado de interacción y recorrido corto: `output/playwright/validated-*.png` y `output/playwright/validated-recorrido.webm`.
-- Revisión secundaria navegada en Chromium: no encontró defectos visuales bloqueantes; confirmó el recorrido en ambos viewports, imágenes y controles. La misma limitación de `file://` aplica a esa sesión de CLI.
+- Capturas de capítulos en escritorio y móvil, portada directa, estado de interacción y recorrido corto: `output/playwright/validated-*.png` y `output/playwright/validated-recorrido.webm`.
+- Revisión secundaria navegada en Chromium: no encontró defectos visuales bloqueantes; confirmó el recorrido en ambos viewports, imágenes y controles. Su CLI bloqueó `file://`; la apertura directa se verificó aparte con Chromium local.
 - No se conserva una captura de la página pública como recurso de esta entrega; las observaciones anteriores describen únicamente lo visto en el navegador.
