@@ -1,0 +1,1 @@
+Los medios fotográficos se referencian desde `../../../../assets/` para evitar duplicar archivos. Son fotografías locales del repositorio; el inventario no registra derechos ni permiso de publicación. Este prototipo es una exploración interna y no debe distribuirse hasta confirmar titularidad y autorizaciones.
