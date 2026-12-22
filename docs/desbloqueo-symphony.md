@@ -51,6 +51,19 @@ El BEAM PID `307943` seguía activo en `pts/5`. El log tenía 2,700,191 bytes a 
 
 La secuencia acredita continuaciones normales y liberación/reducción de workers; EXN-288 mantiene una sesión activa. El log sigue sin exponer explícitamente un poll completado ni el mapa de claims/slots. No se reinició el runner ni se modificaron otros issues. GitHub ahora informa `MERGEABLE` para la PR #40 en HEAD `67b65681c6f62ba5b55a81ebf03da80a1c4d0e30`, pero `main` sigue sin protección ni rulesets.
 
+## Auditoría de relevo del 22-12-2026, 22:50 CET
+
+Se revisaron en solo lectura Linear, los workpads de EXN-282/284/286/287 y los workspaces que ya existen. Linear muestra ahora EXN-261/276/282/284/286/287 en `Backlog`, EXN-283 en `Canceled` y EXN-288 en `In Progress`. El workspace de cada uno de EXN-282/284/286/287 está limpio; no se borraron ni alteraron ramas ni archivos.
+
+- EXN-282 mantiene el workspace `codex/exn-282-queue-handoff` limpio y PR #35 abierta/draft. Su workpad pide al operador habilitar un workspace autorizado de Symphony y no reencolar otros issues sin health check que pruebe que no hay agente vivo.
+- EXN-284 está en `main` limpio y no tiene PR propia observada. Su workpad condiciona la reanudación a confirmar derechos de las fotos de EXN-261 y observar claim/avance de EXN-276. Linear muestra ambos en Backlog en esta consulta.
+- EXN-286 conserva su rama limpia y PR #39 abierta/draft, con diff de `README.md` y `docs/desbloqueo-symphony.md`. Su workpad deja pendientes la vista de claims/sesiones y la protección aprobada de `main`.
+- EXN-287 conserva su rama limpia y PR #41 abierta/draft, apilada sobre #39. Su workpad pide resolver #39 y proteger `main` antes de reanudarla.
+- PR #35 y #39 reportan `MERGEABLE`; #41 sigue con mergeability `UNKNOWN`. No hay comentarios, reviews ni checks reportados en esas PRs.
+- A las 22:50:21 el log había crecido hasta 2,730,013 bytes. La inspección encontró solo el worker de EXN-288; Linear muestra EXN-283 como `Canceled`, pero en el tramo de log consultado no se encontró el evento de transición ni su actor. No se cambia ese estado ni se interpreta la ausencia de worker como evidencia suficiente sobre claims.
+
+No se reencolaron los otros mantenimientos: sus workpads registran bloqueos o condiciones de reanudación explícitos, y las PRs/workspaces conservan su trabajo publicado. El único issue que este workspace reactiva y atiende es EXN-288. La protección de `main` y el dashboard actual siguen siendo acciones del operador.
+
 ## Actualización del 22-12-2026, 22:05 CET
 
 El host volvió a ser observable desde el workspace de EXN-288. Esta comprobación fue de solo lectura; no se inspeccionó ni modificó código de Symphony.
