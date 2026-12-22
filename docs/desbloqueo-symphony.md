@@ -20,6 +20,15 @@ Comprobado a las 13:59–14:01 CET:
 - Los nueve workspaces revisados seguían presentes. EXN-261, 264, 267, 275, 276, 277 y 283 tienen archivos sin seguimiento; sus ramas y artefactos deben preservarse. EXN-282 estaba limpio en `codex/exn-282-queue-handoff`; EXN-284 estaba limpio en `main`. No se hizo limpieza ni reencolado.
 - Claims, sesiones activas completas y filtro cargado siguen sin poder verificarse desde este acceso. No se puede concluir que un issue `In Progress` sin línea reciente sea huérfano.
 
+### Revisión del runner y la cola, 22:37 CET
+
+- El proceso `beam.smp` PID `307943` llevaba 69 s al consultar `ps`; su cwd era `/home/jesus/repos/elixir-carae`. El proceso se lanzó bajo `make run-symphony`. El log rotado `log/symphony.log.2` se actualizaba a las 22:37.
+- El log registró despachos y arranques de sesión para EXN-282, EXN-283, EXN-284, EXN-286 y EXN-287 entre 22:36:08 y 22:36:10. EXN-286 emitía notificaciones Codex hasta 22:37:33. Esto confirma que el runner despachó trabajo y Codex estaba activo; no confirma que esas sesiones terminaran correctamente ni que sus claims se liberaran.
+- Linear y GitHub ya mostraban EXN-264/267/275/277 en `Done` y PRs #42–#45 mergeadas (21:18–21:26 UTC). Esas cuatro entregas sí tienen reconciliación de estado y PR; no se puede atribuir ese avance a una única causa del runner. EXN-282 seguía `In Progress` con #35 draft; EXN-283/284/261/276 estaban `Todo` sin PR vinculada; EXN-288 estaba `Todo` con #40 abierta.
+- En el directorio de workspaces había EXN-261/276/282/283/284/285/286/287/288. No existían carpetas EXN-264/267/275/277, cuyas PRs ya estaban mergeadas. EXN-261 conservaba artefactos sin seguimiento en `output/playwright/7132/` y `prototipos/completos/`; EXN-283 conservaba `docs/research/EXN-283-symphony-queue-recovery.md`. EXN-276/282/284/285/287/288 estaban limpios. Se conservaron todos; la presencia de carpetas por sí sola no determina si un claim está huérfano.
+- #39 seguía abierta y draft en `c7f37a1c01b3d96aa35be6efa23a888a976d3c20`, sin reviews, comentarios ni checks. La comprobación volvió a responder `Branch not protected` (404), y la lista de rulesets siguió vacía. No se mergeó.
+- La visibilidad de sesiones activas y claims persistidos, el filtro efectivo y la capacidad del runner no se pudo comprobar. Por ello, no se reencolaron issues ni se reinició Symphony.
+
 ### Confirmado y pendiente de confirmar
 
 | Estado | Hallazgo |
@@ -117,8 +126,8 @@ Inspeccione diff, comentarios generales, hilos inline, decisiones de revisión y
 - Diagnosticar y corregir el timeout de `WorkflowStore.settings` en el checkout/proceso de Symphony, fuera del workspace de este issue.
 - Verificar claims persistidos y sesiones activas desde el dashboard/almacén operativo; confirmar un único runner y recuperar claims solo con el mecanismo soportado.
 - Configurar branch protection/rulesets aprobados para `main`; esta incidencia observó protección ausente.
-- Confirmar derechos de las doce fotos que bloquean EXN-261 o aportar recursos autorizados. No reencolarlo mientras ese bloqueo siga vigente.
-- Completar y demostrar EXN-282/relevo automático. Mantener EXN-284 en Backlog mientras siga aplicando su bloqueo operativo documentado.
+- Confirmar derechos de las doce fotos asociadas a EXN-261 o aportar recursos autorizados antes de despachar trabajo que dependa de ellas; Linear mostraba `Todo` a las 22:37.
+- Completar y demostrar EXN-282/relevo automático. Linear mostraba EXN-284 en `Todo` a las 22:37; la causa y resolución de su anterior paso por Backlog no quedaron verificadas en este acceso.
 
 ## Entorno comprobado
 
