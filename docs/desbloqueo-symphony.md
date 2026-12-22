@@ -24,7 +24,7 @@ Comprobado a las 13:59–14:01 CET:
 
 - El proceso `beam.smp` PID `307943` llevaba 69 s al consultar `ps`; su cwd era `/home/jesus/repos/elixir-carae`. El proceso se lanzó bajo `make run-symphony`. El log rotado `log/symphony.log.2` se actualizaba a las 22:37.
 - El log registró despachos y arranques de sesión para EXN-282, EXN-283, EXN-284, EXN-286 y EXN-287 entre 22:36:08 y 22:36:10. EXN-286 emitía notificaciones Codex hasta 22:37:33. Esto confirma que el runner despachó trabajo y Codex estaba activo; no confirma que esas sesiones terminaran correctamente ni que sus claims se liberaran.
-- Linear y GitHub ya mostraban EXN-264/267/275/277 en `Done` y PRs #42–#45 mergeadas (21:18–21:26 UTC). Esas cuatro entregas sí tienen reconciliación de estado y PR; no se puede atribuir ese avance a una única causa del runner. EXN-282 seguía `In Progress` con #35 draft; EXN-283/284/261/276 estaban `Todo` sin PR vinculada; EXN-288 estaba `Todo` con #40 abierta.
+- Linear y GitHub ya mostraban EXN-264/267/275/277 en `Done` y PRs #42–#45 mergeadas (21:18–21:26 UTC). GitHub confirmó los cuatro merge commits como alcanzables desde `main`; el de #45 era el HEAD de `main` al comprobarlo. Esas cuatro entregas sí tienen reconciliación de estado y PR; no se puede atribuir ese avance a una única causa del runner. EXN-282 seguía `In Progress` con #35 draft; EXN-283/284/261/276 estaban `Todo` sin PR vinculada; EXN-288 estaba `Todo` con #40 abierta.
 - En el directorio de workspaces había EXN-261/276/282/283/284/285/286/287/288. No existían carpetas EXN-264/267/275/277, cuyas PRs ya estaban mergeadas. EXN-261 conservaba artefactos sin seguimiento en `output/playwright/7132/` y `prototipos/completos/`; EXN-283 conservaba `docs/research/EXN-283-symphony-queue-recovery.md`. EXN-276/282/284/285/287/288 estaban limpios. Se conservaron todos; la presencia de carpetas por sí sola no determina si un claim está huérfano.
 - #39 seguía abierta y draft en `c7f37a1c01b3d96aa35be6efa23a888a976d3c20`, sin reviews, comentarios ni checks. La comprobación volvió a responder `Branch not protected` (404), y la lista de rulesets siguió vacía. No se mergeó.
 - La visibilidad de sesiones activas y claims persistidos, el filtro efectivo y la capacidad del runner no se pudo comprobar. Por ello, no se reencolaron issues ni se reinició Symphony.
@@ -64,8 +64,8 @@ Un `Dispatching issue` seguido de sesión iniciada, completada y un cambio obser
 2. Compare el issue, su workpad y sus PRs con el workspace. Comandos de solo lectura:
 
 ```sh
-git -C /home/jesus/code/symphony-workspaces/elixir-carae/EXN-264 status --short --branch
-git -C /home/jesus/code/symphony-workspaces/elixir-carae/EXN-264 worktree list --porcelain
+git -C /home/jesus/code/symphony-workspaces/elixir-carae/EXN-286 status --short --branch
+git -C /home/jesus/code/symphony-workspaces/elixir-carae/EXN-286 worktree list --porcelain
 find /home/jesus/code/symphony-workspaces/elixir-carae -mindepth 1 -maxdepth 1 -type d -name 'EXN-*' -print
 ```
 
@@ -80,7 +80,7 @@ Para cada issue, contraste su estado, rama, relaciones bloqueantes, workpad y en
 ```sh
 gh pr list --repo ggronda/carae_web --state open --json number,title,headRefName,baseRefName,isDraft,url
 gh pr list --repo ggronda/carae_web --state merged --search 'EXN-264' --json number,title,headRefName,mergedAt,url
-git -C /home/jesus/code/symphony-workspaces/elixir-carae/EXN-264 ls-remote origin refs/heads/jesusggironda01/exn-264-web-completa-fase-2-vincent-van
+git -C /home/jesus/code/symphony-workspaces/elixir-carae/EXN-286 ls-remote origin refs/heads/jesusggironda01/exn-286-urgente-limpieza-y-recuperacion
 ```
 
 Cambie issue, rama y búsqueda según el caso. Una carpeta completa o un commit local no equivale a PR mergeada. Solo cierre una entrega cuando PR, commit mergeado en `main` y estado de Linear coincidan.
@@ -88,13 +88,13 @@ Cambie issue, rama y búsqueda según el caso. Una carpeta completa o un commit 
 Antes de mergear:
 
 ```sh
-gh pr view 35 --repo ggronda/carae_web --json state,isDraft,mergeStateStatus,headRefName,baseRefName,reviews,statusCheckRollup,url
-gh pr checks 35 --repo ggronda/carae_web
+gh pr view 39 --repo ggronda/carae_web --json state,isDraft,mergeStateStatus,headRefName,baseRefName,reviews,statusCheckRollup,url
+gh pr checks 39 --repo ggronda/carae_web
 gh api repos/ggronda/carae_web/branches/main/protection
 gh api repos/ggronda/carae_web/rulesets --jq '.[].name'
 ```
 
-Inspeccione diff, comentarios generales, hilos inline, decisiones de revisión y checks requeridos. En este incidente la comprobación de protección falló con 404 y la lista de rulesets estaba vacía. Requiere que el operador configure la protección aprobada por el equipo; no use `--admin`, no desactive reglas ni fuerce el merge. La PR #35 draft es de EXN-282, no de EXN-286.
+Inspeccione diff, comentarios generales, hilos inline, decisiones de revisión y checks requeridos. En este incidente la comprobación de protección falló con 404 y la lista de rulesets estaba vacía. Requiere que el operador configure la protección aprobada por el equipo; no use `--admin`, no desactive reglas ni fuerce el merge. La PR #39 es de EXN-286; #35 es de EXN-282 y seguía draft.
 
 ## Recuperar la cola sin duplicar trabajo
 
