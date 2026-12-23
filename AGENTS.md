@@ -15,6 +15,16 @@
 4. Anota intentos, evidencia, commit probado, URL de PR, feedback, checks y la siguiente acción. No marques un resultado como correcto si no lo ejecutaste y observaste.
 5. Revisa el diff completo, crea o actualiza una sola PR, atiende comentarios y checks, y sigue el merge protegido. Verifica el merge en `main` antes de cerrar Linear.
 
+## Relevo autónomo de la cola
+
+- Antes de iniciar y antes de cerrar cada tarea de desarrollo de Carae Web, consulta Linear y los artefactos de GitHub para contar las entregas de desarrollo verificadas desde el último mantenimiento completado. Cuenta solo issues de desarrollo del proyecto Carae Web con etiqueta `carae-prototype`, estado `Done` y PR mergeada; no cuentes tareas de mantenimiento. Si no hay mantenimiento completado, cuenta desde el inicio de la cola del proyecto y anota ese punto de partida.
+- En cada comprobación, inspecciona además todos los desarrollos abiertos del mismo proyecto y etiqueta. Un issue incompleto que no tenga PR pese a estar en `Done`, una sesión agotada, una entrega sin claim con trabajo local o un error repetido del scheduler se considera señal de cola atascada y adelanta el relevo.
+- Al llegar a cuatro desarrollos verificados, o antes ante una señal de atasco, busca primero el único mantenimiento existente en `Backlog`. Si existe, actualízalo a prioridad `Urgent` y muévelo a `Todo`. No lo pongas en `In Progress`: Symphony debe hacerlo al reclamarlo. Si ya está en `Todo` o `In Progress`, registra que el relevo está pendiente o reclamado y no crees otro.
+- Si no existe mantenimiento abierto, crea uno en el proyecto Carae Web, con etiqueta `carae-prototype`, prioridad `Urgent`, estado `Todo` y sin dependencias. Antes de crearlo, vuelve a buscar para evitar duplicados.
+- Antes de cerrar un mantenimiento, confirma primero que sigue habiendo desarrollos de Carae Web abiertos o planificados. Si quedan, deja exactamente un sucesor identificado en `Backlog`, con etiqueta `carae-prototype`, sin dependencias y prioridad baja. Si no quedan desarrollos pendientes, no crees sucesor. Anota el identificador del sucesor en el workpad del mantenimiento.
+- No cuentes un ticket como reclamado por haberlo movido a `Todo`; solo cuenta como activo tras observar el claim o el cambio real a `In Progress`. No crees ciclos de mantenimiento sin desarrollos pendientes.
+- Registra en el workpad el contador, los issues usados para calcularlo, el estado del sucesor, las señales de salud consultadas y la evidencia del claim. Esta comprobación al inicio/cierre no sustituye un monitor periódico: si todos los agentes se detienen antes de cerrar, el operador debe habilitar y verificar un sondeo independiente en Symphony.
+
 ## Preflight y diagnóstico
 
 Ejecuta comprobaciones pequeñas desde el `app-server` que trabajará en el issue, no desde una shell distinta:
