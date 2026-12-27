@@ -1,18 +1,4 @@
-document.documentElement.classList.add('js-ready');
-
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!reduceMotion && 'IntersectionObserver' in window) {
-  const revealTargets = document.querySelectorAll('.portal, .manifesto-detail, .room-image, .villa-detail, .coast-ledger figure, .next-portal');
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.14 });
-  revealTargets.forEach((target) => revealObserver.observe(target));
-}
 
 if (document.startViewTransition && !reduceMotion) {
   document.querySelectorAll('a[href$=".html"]').forEach((link) => {
@@ -36,13 +22,12 @@ if (form) {
   const confirm = document.querySelector('#confirm-demo');
   const reviewCopy = document.querySelector('#review-copy');
 
-  const today = new Date();
-  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  arrival.min = localToday;
-  departure.min = localToday;
-
+  const now = new Date();
+  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  arrival.min = today;
+  departure.min = today;
   arrival.addEventListener('change', () => {
-    departure.min = arrival.value || localToday;
+    departure.min = arrival.value || today;
     if (departure.value && departure.value <= arrival.value) departure.value = '';
   });
 
@@ -67,6 +52,8 @@ if (form) {
     review.hidden = false;
     done.hidden = true;
     review.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    review.querySelector('h2').setAttribute('tabindex', '-1');
+    review.querySelector('h2').focus({ preventScroll: true });
   });
 
   confirm.addEventListener('click', () => {
