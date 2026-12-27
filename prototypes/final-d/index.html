@@ -3,44 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102f3a">
+  <meta name="theme-color" content="#172f34">
   <meta name="description" content="Villa Carae, una casa junto al Atlántico en Playa de los Alemanes, Atlanterra, Cádiz.">
-  <title>Villa Carae — El azul entra en casa</title>
+  <title>Villa Carae — Una línea entre casa y mar</title>
   <link rel="preload" href="fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="carae-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="carae.css">
+  <link rel="icon" href="carae-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="carae.css">
   <script src="carae.js" defer></script>
 </head>
 <body class="home">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <main id="contenido">
-    <section class="arrival" aria-labelledby="arrival-title">
-      <a class="brand" href="index.html" aria-label="Villa Carae, inicio">carae<span> / villa</span></a>
-      <div class="arrival-image"><img src="../../assets/piscina_infiniti_importante_bonita.jpg" alt="La piscina infinita de Villa Carae y el horizonte atlántico" fetchpriority="high"><span class="image-coordinate">Villa Carae · Atlanterra</span></div>
-      <div class="arrival-title">
-
-        <h1 id="arrival-title">El azul<br>entra en casa.</h1>
-        <p class="arrival-deck">Una villa junto al Atlántico.<br>Una estancia para mirar despacio.</p>
-        <a class="word-link" href="concepto.html">Entrar en Carae <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>
+    <section class="arrival scene" aria-labelledby="arrival-title">
+      <img class="scene-image" src="../../assets/piscina_infiniti_importante_bonita.jpg" alt="Borde de la piscina infinita de Villa Carae frente al Atlántico" fetchpriority="high">
+      <div class="scene-shade" aria-hidden="true"></div>
+      <a class="brand" href="index.html" aria-label="Carae, inicio">carae<span>Villa · Atlanterra</span></a>
+      <p class="place-stamp">Playa de los Alemanes<br>Atlanterra · Cádiz</p>
+      <div class="arrival-copy">
+        <p class="scene-label">Una casa entre la ladera y el mar</p>
+        <h1 id="arrival-title">Casa.<br>Ladera.<br><span class="home-accent">Atlántico.</span></h1>
+        <p class="arrival-deck">Villa Carae, junto al Atlántico.</p>
       </div>
-      <div class="arrival-foot"><span>Una casa abierta al paisaje</span><a href="#portales">Descubrir la casa <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M12 5v14m-7-7 7 7 7-7"/></svg></span></a></div>
+      <nav class="route route-home" aria-label="Recorrido por Carae">
+        <p class="route-intro">Elige hacia dónde mirar</p>
+        <svg class="route-thread" viewBox="0 0 1000 130" preserveAspectRatio="none" aria-hidden="true"><path d="M26 80 C125 80 165 26 281 26 S465 68 557 68 S760 14 867 14"/></svg>
+        <ol>
+          <li class="route-stop stop-house"><a href="concepto.html"><span class="stop-point"></span><span class="stop-name">La casa</span><span class="stop-detail">Entre piedra y mar</span></a></li>
+          <li class="route-stop stop-rooms"><a href="villa.html"><span class="stop-point"></span><span class="stop-name">Las estancias</span><span class="stop-detail">Dentro y afuera</span></a></li>
+          <li class="route-stop stop-coast"><a href="entorno.html"><span class="stop-point"></span><span class="stop-name">La costa</span><span class="stop-detail">Más allá de la terraza</span></a></li>
+          <li class="route-stop stop-stay"><a href="reserva.html"><span class="stop-point"></span><span class="stop-name">Consultar fechas</span><span class="stop-detail">Demo local de estancia</span></a></li>
+        </ol>
+      </nav>
+      <a class="scene-scroll" href="#mirada"><span>Continuar el recorrido</span><span class="scroll-mark" aria-hidden="true"></span></a>
     </section>
 
-    <section class="manifesto" aria-labelledby="manifesto-title">
-
-      <div class="manifesto-copy"><h2 id="manifesto-title">La luz cambia.<br>La casa <i>escucha.</i></h2><p>En Playa de los Alemanes, entre la ladera y el mar, la arquitectura se abre al horizonte. Piedra clara, sombra y agua acompañan el paso del día.</p></div>
-      <figure class="manifesto-detail"><img src="../../assets/foto_escalera_bonita.jpg" alt="Escalera curva de Villa Carae rodeada de vegetación" loading="lazy"><figcaption>La casa, desde dentro</figcaption></figure>
+    <section class="opening-note" id="mirada" aria-labelledby="note-title">
+      <p class="scene-label">La primera mirada</p>
+      <h2 id="note-title">La casa se<br>abre al agua.</h2>
+      <p>En Playa de los Alemanes, la arquitectura, la terraza y la piscina se encuentran con el horizonte atlántico.</p>
+      <figure class="note-frame"><img src="../../assets/foto_escalera_bonita.jpg" alt="Escalera curva de la casa junto a vegetación" loading="lazy"><figcaption>Un giro hacia el interior</figcaption></figure>
     </section>
 
-    <section class="portals" id="portales" aria-labelledby="portals-title">
-      <div class="portals-heading"><h2 id="portals-title">Cuatro maneras<br>de <i>llegar.</i></h2></div>
-      <a class="portal portal-house" href="concepto.html"><img src="../../assets/foto_fachada_inferior_izquierda.jpg" alt="Fachada de Villa Carae entre piedra y vegetación" loading="eager"><span class="portal-index">La idea</span><span class="portal-name">Una casa<br>abierta al mar <b aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></b></span></a>
-      <a class="portal portal-rooms" href="villa.html"><img src="../../assets/foto_interior_habitacion_con_vistas_a_exterior.jpg" alt="Dormitorio con salida a la terraza y vistas al mar" loading="eager"><span class="portal-index">Las estancias</span><span class="portal-name">Dormir<br>junto al horizonte <b aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></b></span></a>
-      <a class="portal portal-coast" href="entorno.html"><img src="../../assets/vistas_de_dia_balcon.jpg" alt="El Atlántico visto desde la terraza de la villa" loading="eager"><span class="portal-index">La costa</span><span class="portal-name">Más allá<br>de la terraza <b aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></b></span></a>
-      <a class="portal portal-book" href="reserva.html"><span class="booking-glyph" aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span><span class="portal-index">Tu estancia</span><span class="portal-name">Consultar<br>fechas</span><span class="portal-note">Una consulta de prueba, sin envío ni pago</span></a>
+    <section class="sequence" aria-label="Tres escenas de Carae">
+      <a class="sequence-scene sequence-house" href="concepto.html"><img src="../../assets/foto_fachada_inferior_izquierda.jpg" alt="Fachada de la casa entre piedra y vegetación" loading="lazy"><span>Primera escena</span><strong>La arquitectura<br>mira lejos</strong><b>La casa</b></a>
+      <a class="sequence-scene sequence-room" href="villa.html"><img src="../../assets/foto_interior_habitacion_con_vistas_a_exterior.jpg" alt="Dormitorio abierto hacia la terraza y el mar" loading="lazy"><span>Segunda escena</span><strong>La estancia<br>también respira</strong><b>Las estancias</b></a>
+      <a class="sequence-scene sequence-coast" href="entorno.html"><img src="../../assets/vistas_de_dia_balcon.jpg" alt="Vista del Atlántico desde un balcón" loading="lazy"><span>Tercera escena</span><strong>El horizonte<br>sigue fuera</strong><b>La costa</b></a>
     </section>
 
-    <footer class="home-footer"><a class="brand" href="index.html">carae<span> / villa</span></a><p>Playa de los Alemanes<br>Atlanterra · Cádiz</p><a class="footer-contact" href="reserva.html">Hablemos de una estancia <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a></footer>
+    <footer class="closing"><a class="brand" href="index.html">carae<span>Villa · Atlanterra</span></a><p>Playa de los Alemanes<br>Atlanterra · Cádiz</p><a href="reserva.html">Consultar una estancia <span aria-hidden="true">↗</span></a></footer>
   </main>
 </body>
 </html>
