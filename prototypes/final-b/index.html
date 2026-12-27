@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#061d2a" />
+    <meta name="description" content="Villa Carae, una casa familiar en Playa de los Alemanes, Atlanterra, Cádiz." />
+    <title>Villa Carae — El tiempo cambia de escala</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preload" href="fonts/WorkSans-Variable.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="masthead" aria-label="Villa Carae">
+      <a class="wordmark" href="#inicio" aria-label="Villa Carae, inicio">VILLA <span>CARAE</span></a>
+      <p class="masthead-place">Playa de los Alemanes <i aria-hidden="true"></i> Atlanterra, Cádiz</p>
+      <button class="header-book booking-open" type="button">Consultar</button>
+      <button class="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">
+        <span class="menu-trigger-label">Menú</span>
+        <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </header>
+
+    <dialog class="site-menu" id="menu" aria-labelledby="menu-title">
+      <div class="menu-topline">
+        <p id="menu-title">Villa Carae <span>/</span> Recorrido</p>
+        <button class="menu-close" type="button" aria-label="Cerrar menú">Cerrar <span aria-hidden="true">×</span></button>
+      </div>
+      <nav class="menu-links" aria-label="Navegación principal">
+        <a href="#concepto"><small>01</small><span>La idea</span><em>Una casa junto al Atlántico</em></a>
+        <a href="#villa"><small>02</small><span>La villa</span><em>Arquitectura, jardín y agua</em></a>
+        <a href="#estancias"><small>03</small><span>Las estancias</span><em>Dos tipologías, cada una con terraza</em></a>
+        <a href="#entorno"><small>04</small><span>El entorno</span><em>Atlanterra y el litoral gaditano</em></a>
+        <a href="#experiencias"><small>05</small><span>Alrededores</span><em>Mar, paisaje y memoria</em></a>
+      </nav>
+      <div class="menu-foot"><span>Villa Carae · Cádiz</span><a href="#reserva">Consultar una estancia <b aria-hidden="true">↗</b></a></div>
+    </dialog>
+
+    <main id="contenido">
+      <section class="opening" id="inicio" aria-labelledby="opening-title">
+        <div class="opening-image media-wash" role="img" aria-label="Fachada de Villa Carae rodeada de vegetación mediterránea"></div>
+        <div class="opening-shade"></div>
+        <div class="opening-copy">
+          <p class="opening-kicker">Una casa familiar en Atlanterra</p>
+          <h1 id="opening-title">El tiempo<br />cambia de escala.</h1>
+          <div class="opening-bottom">
+            <p>Villa Carae mira al Atlántico desde Playa de los Alemanes, en la costa de Cádiz.</p>
+            <a class="round-link" href="#concepto" aria-label="Descubrir Villa Carae"><span>Entrar</span><b aria-hidden="true">↓</b></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-concept" id="concepto" aria-labelledby="concept-title">
+        <div class="chapter-copy reveal-copy">
+          <p class="chapter-index">Una forma de estar</p>
+          <h2 id="concept-title">Llegar.<br />Bajar el ritmo.</h2>
+          <p class="chapter-lede">En Playa de los Alemanes, la luz cambia sobre el agua y la casa se abre al paisaje. Villa Carae es una villa familiar de hospitalidad boutique; la intimidad, el cuidado y la naturaleza marcan el tono de la estancia.</p>
+          <a class="text-link" href="#villa">Ver la villa <span aria-hidden="true">↘</span></a>
+        </div>
+        <figure class="concept-frame curtain-reveal">
+          <img src="media/sea-from-terrace.jpg" width="3840" height="2160" alt="Vista del mar desde una terraza en Villa Carae" fetchpriority="high" />
+          <figcaption>La costa, a la altura de la casa.</figcaption>
+        </figure>
+        <span class="chapter-word" aria-hidden="true">CARAe</span>
+      </section>
+
+      <section class="villa-scene" id="villa" aria-labelledby="villa-title">
+        <img class="villa-image" src="media/pool.jpg" width="2000" height="924" alt="Piscina infinita y horizonte costero de Villa Carae" loading="lazy" />
+        <div class="villa-overlay"></div>
+        <div class="villa-copy">
+          <p class="chapter-index">La casa, el jardín, el agua</p>
+          <h2 id="villa-title">Una arquitectura<br />abierta al horizonte.</h2>
+          <p>Los espacios exteriores reúnen la piscina, las terrazas y el jardín. La arquitectura acompaña el paisaje sin apartarlo de la vista.</p>
+          <a class="button-light" href="#estancias">Recorrer los espacios <span aria-hidden="true">↘</span></a>
+        </div>
+        <span class="scene-caption">Villa Carae · Atlanterra</span>
+      </section>
+
+      <section class="stays" id="estancias" aria-labelledby="stays-title">
+        <div class="stays-heading">
+          <p class="chapter-index">Dormir cerca del mar</p>
+          <h2 id="stays-title">Dos estancias.<br /><span>Su propio afuera.</span></h2>
+          <p>El briefing de Villa Carae recoge dos tipologías distintas, cada una con su terraza. Aquí se muestran juntas para compararlas; los nombres y los detalles no confirmados quedan fuera.</p>
+        </div>
+        <div class="stay-pair">
+          <article class="stay" aria-labelledby="stay-one-title">
+            <figure class="stay-photo curtain-reveal">
+              <img src="media/room-one.jpg" width="2000" height="924" alt="Dormitorio de Villa Carae, con una terraza visible al fondo" loading="lazy" />
+            </figure>
+            <div class="stay-title-row"><h3 id="stay-one-title">Primera tipología</h3><span>Habitación</span></div>
+            <p>Una vista del interior y su continuidad visual hacia el exterior.</p>
+          </article>
+          <article class="stay stay-lower" aria-labelledby="stay-two-title">
+            <figure class="stay-photo curtain-reveal">
+              <img src="media/room-two.jpg" width="924" height="2000" alt="Habitación de Villa Carae conectada visualmente con la terraza y el mar" loading="lazy" />
+            </figure>
+            <div class="stay-title-row"><h3 id="stay-two-title">Segunda tipología</h3><span>Habitación</span></div>
+            <p>La segunda opción, con otra relación entre el interior y la terraza.</p>
+          </article>
+        </div>
+        <a class="stays-book" href="#reserva">Consultar fechas para la villa <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="coast" id="entorno" aria-labelledby="coast-title">
+        <div class="coast-image-wrap curtain-reveal">
+          <img src="media/garden-dusk.jpg" width="3840" height="2160" alt="Jardín de Villa Carae cuando cae la tarde" loading="lazy" />
+        </div>
+        <div class="coast-copy">
+          <p class="chapter-index">Atlanterra · Cádiz</p>
+          <h2 id="coast-title">El día se<br />alarga hacia fuera.</h2>
+          <p>La villa está en Playa de los Alemanes, Atlanterra. El litoral cercano combina mar abierto, dunas y sierras; cada tramo tiene su propia luz y escala.</p>
+          <a class="text-link" href="https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/espacios-protegidos/legislacion-autonomica-nacional/parques-naturales/parque-natural-del-estrecho" target="_blank" rel="noreferrer">Conocer el Parque Natural del Estrecho <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="coast-sun" aria-hidden="true"></span>
+      </section>
+
+      <section class="nearby" id="experiencias" aria-labelledby="nearby-title">
+        <div class="nearby-intro">
+          <p class="chapter-index">Fuera de la casa</p>
+          <h2 id="nearby-title">El paisaje<br />también cuenta.</h2>
+          <p>Dos formas de acercarse al litoral: seguir sus espacios naturales o detenerse en la historia de la ensenada de Bolonia. Comprueba horarios y condiciones con cada lugar antes de organizar la visita.</p>
+        </div>
+        <div class="nearby-list">
+          <a class="nearby-line" href="https://www.museosdeandalucia.es/web/conjuntoarqueologicobaeloclaudia/informacion-general" target="_blank" rel="noreferrer">
+            <span class="nearby-type">Patrimonio · Bolonia</span><strong>Baelo Claudia</strong><span>Conjunto arqueológico junto a la ensenada de Bolonia.</span><b aria-hidden="true">↗</b>
+          </a>
+          <a class="nearby-line" href="https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/espacios-protegidos/legislacion-autonomica-nacional/parques-naturales/parque-natural-del-estrecho" target="_blank" rel="noreferrer">
+            <span class="nearby-type">Paisaje · Tarifa y Algeciras</span><strong>Parque Natural del Estrecho</strong><span>Un territorio marítimo y terrestre entre el Atlántico y el Mediterráneo.</span><b aria-hidden="true">↗</b>
+          </a>
+        </div>
+      </section>
+
+      <section class="closing" id="contacto" aria-labelledby="closing-title">
+        <span id="reserva" class="anchor-target" aria-hidden="true"></span>
+        <div class="closing-image media-wash" role="img" aria-label="Terraza con vista al mar desde Villa Carae"></div>
+        <div class="closing-scrim"></div>
+        <div class="closing-copy">
+          <p class="chapter-index">Villa Carae · Atlanterra</p>
+          <h2 id="closing-title">¿Qué fechas<br />tienes en mente?</h2>
+          <p>El canal de contacto directo está pendiente de confirmación. Puedes preparar una consulta de demostración; no comprueba disponibilidad ni envía tus datos.</p>
+          <button class="booking-open button-sun" type="button">Consultar una estancia <span aria-hidden="true">↗</span></button>
+        </div>
+        <footer class="site-footer">
+          <a class="wordmark" href="#inicio">VILLA <span>CARAE</span></a>
+          <p>Playa de los Alemanes<br />Atlanterra, Cádiz</p>
+          <button class="footer-book booking-open" type="button">Preparar consulta <span aria-hidden="true">↗</span></button>
+          <span class="footer-note">Prototipo · consulta sin envío</span>
+        </footer>
+      </section>
+    </main>
+
+    <dialog class="booking-dialog" id="booking" aria-labelledby="booking-title">
+      <div class="booking-rail"><a class="wordmark" href="#inicio">VILLA <span>CARAE</span></a><span>Consulta de estancia <i aria-hidden="true">/</i> Demo</span><button class="booking-close" type="button" aria-label="Cerrar consulta">×</button></div>
+      <div class="booking-content">
+        <p class="chapter-index" id="booking-step-label">Paso 1 de 2 · Fechas</p>
+        <h2 id="booking-title">Empecemos por el calendario.</h2>
+        <form id="booking-form" novalidate>
+          <div class="booking-step is-active" data-step="1">
+            <div class="date-fields">
+              <label>Entrada <input required type="date" name="checkin" autocomplete="off" /></label>
+              <label>Salida <input required type="date" name="checkout" autocomplete="off" /></label>
+            </div>
+            <label class="guest-select">Personas
+              <input type="number" min="1" step="1" value="2" name="guests" required inputmode="numeric" />
+            </label>
+            <p class="booking-hint">Esta maqueta no confirma capacidad, precio ni disponibilidad.</p>
+            <p class="form-error" id="date-error" role="alert"></p>
+            <button class="booking-next" type="button">Revisar consulta <span aria-hidden="true">↗</span></button>
+            <button class="booking-escape booking-cancel" type="button">Volver al sitio sin preparar consulta</button>
+          </div>
+          <div class="booking-step" data-step="2" hidden>
+            <div class="booking-summary" aria-live="polite"></div>
+            <label class="note-label">Nota opcional <textarea name="note" rows="3" maxlength="240" placeholder="Cuéntanos qué te gustaría consultar…"></textarea></label>
+            <p class="booking-hint">No se enviará ni guardará nada. La confirmación es una demostración.</p>
+            <div class="booking-actions"><button class="booking-back" type="button">Volver</button><button class="booking-next" type="submit">Mostrar confirmación <span aria-hidden="true">↗</span></button></div>
+          </div>
+          <div class="booking-step" data-step="3" hidden>
+            <p class="confirmation-mark" aria-hidden="true">✓</p>
+            <p>Esta demostración termina aquí. No se envió ninguna solicitud ni se comprobó disponibilidad.</p>
+            <button class="booking-next booking-done" type="button">Volver a la villa</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+    <div class="motion-meter" aria-hidden="true"><span></span></div>
+  </body>
+</html>
