@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102f3a"><title>Consultar estancia — Villa Carae</title><link rel="icon" href="carae-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="carae.css"><script src="carae.js" defer></script></head>
+<body class="inner booking-page"><a class="skip" href="#contenido">Saltar al contenido</a><main id="contenido">
+  <section class="booking-open"><a class="return" href="index.html"><span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg></span> Volver a Carae</a><div class="booking-title"><h1>Imagina<br>el <i>horizonte.</i></h1><p>Cuéntanos qué fechas tienes en mente. Esta consulta es una demostración local: no envía datos ni realiza pagos.</p></div><figure><img src="../../assets/zona_comun_con_piscina_importante.jpg" alt="Piscina y terraza frente al mar" fetchpriority="high"><figcaption>Villa Carae · Atlanterra</figcaption></figure></section>
+  <section class="booking-stage"><div class="booking-intro"><h2>¿Cuándo<br>te gustaría <i>venir?</i></h2><p>Elige unas fechas y el número de huéspedes para revisar una solicitud de prueba.</p></div>
+    <form id="booking-form" class="booking-form" novalidate>
+      <label for="arrival-date">Llegada<input id="arrival-date" name="arrival" type="date" required></label>
+      <label for="departure-date">Salida<input id="departure-date" name="departure" type="date" required></label>
+      <label for="guest-count">Huéspedes<select id="guest-count" name="guests"><option value="1">1 huésped</option><option value="2" selected>2 huéspedes</option><option value="3">3 huéspedes</option><option value="4">4 huéspedes</option></select></label>
+      <button class="booking-submit" type="submit">Revisar consulta <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span></button>
+      <p class="form-hint">La villa dispone de dos habitaciones. La consulta no comprueba disponibilidad real.</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+    </form>
+  </section>
+  <section class="booking-review" id="booking-review" aria-live="polite" hidden><h2>Una fecha<br>para <i>recordar.</i></h2><p id="review-copy"></p><button id="confirm-demo" class="booking-submit" type="button">Confirmar demostración <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span></button><p class="demo-note">No se ha enviado ninguna solicitud y no se ha realizado ningún pago.</p></section>
+  <section class="booking-done" id="booking-done" aria-live="polite" hidden><h2>Gracias por<br>imaginarlo <i>con Carae.</i></h2><p>La consulta de prueba ha terminado en este navegador. Para una reserva real, confirma los canales oficiales de contacto con Carae.</p><a class="word-link" href="index.html">Volver a los portales <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a></section>
+  <footer class="inner-footer"><a href="index.html"><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Volver a los portales</a><span>Villa Carae · Cádiz</span></footer>
+</main></body></html>
