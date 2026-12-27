@@ -28,10 +28,10 @@ La columna «Comentario atribuido» resume las notas registradas como comentario
 
 | Referencia | Comentario atribuido a la propuesta | Ticket / prototipo Carae |
 | --- | --- | --- |
-| [Casa Angelina](https://www.casangelina.com/) | La que más encaja. Se señalan hero de vídeo a pantalla completa, reducción de imagen al avanzar y tipografía que aparece progresivamente. | [EXN-253 · Done](https://linear.app/exnaturalist/issue/EXN-253/ref-prototipo-casa-angelina-interpretacion-carae) · [prototipo local](../prototipos/referencias/casa-angelina/index.html) |
+| [Casa Angelina](https://www.casangelina.com/) | La que más encaja. Se señalan hero de vídeo a pantalla completa, reducción de imagen al avanzar y tipografía que aparece progresivamente. | [EXN-253 · Done](https://linear.app/exnaturalist/issue/EXN-253/ref-prototipo-casa-angelina-interpretacion-carae) · [prototipo local](../prototypes/archive/referencias/casa-angelina/index.html) |
 | [Hôtel Particulier Montmartre](https://www.hotelparticulier.com/) | Vídeo a pantalla completa, menú mínimo, efecto de telón, zoom lento, palabras aisladas y selección visual clara de habitación/extras. | [EXN-256 · In Progress](https://linear.app/exnaturalist/issue/EXN-256/ref-prototipo-hotel-particulier-montmartre-interpretacion-carae) |
 | [Finca Serena Mallorca](https://www.unicohotels.com/es/finca-serena-mallorca/) | Vídeo de entrada no necesariamente a pantalla completa, frase destacada y alternancia de imagen/texto; se prefieren cabeceras fotográficas a pantalla completa en páginas internas. | [EXN-254 · In Progress](https://linear.app/exnaturalist/issue/EXN-254/ref-prototipo-finca-serena-mallorca-interpretacion-carae) |
-| [Aman](https://www.aman.com/) | Marca, logotipo, calma, naturaleza, fotografía y ambiente sonoro. | [EXN-252 · Done](https://linear.app/exnaturalist/issue/EXN-252/ref-prototipo-aman-interpretacion-carae) · [prototipo local](../prototipos/referencias/aman/index.html) |
+| [Aman](https://www.aman.com/) | Marca, logotipo, calma, naturaleza, fotografía y ambiente sonoro. | [EXN-252 · Done](https://linear.app/exnaturalist/issue/EXN-252/ref-prototipo-aman-interpretacion-carae) · [prototipo local](../prototypes/archive/referencias/aman/index.html) |
 | [Lartisien](https://www.lartisien.com/) | Primera impresión envolvente, detalles fotográficos emocionales y transiciones. | [EXN-255 · Todo](https://linear.app/exnaturalist/issue/EXN-255/ref-prototipo-lartisien-interpretacion-carae) |
 | [Six Senses Ibiza](https://www.sixsenses.com/es/hotels-resorts/europe/spain/ibiza/) | Claridad al elegir habitación, jerarquía, aire, fotografía y descripción. | [EXN-257 · In Progress](https://linear.app/exnaturalist/issue/EXN-257/ref-prototipo-six-senses-ibiza-interpretacion-carae) |
 | [The Rooster Antiparos](https://theroosterantiparos.com/) | Referencia incluida, sin comentario específico conservado. | [EXN-258 · In Progress](https://linear.app/exnaturalist/issue/EXN-258/ref-prototipo-the-rooster-antiparos-interpretacion-carae) |
@@ -65,7 +65,7 @@ La columna «Comentario atribuido» resume las notas registradas como comentario
 
 **Hipótesis:** usar serif para titulares editoriales y sans para lectura funcional. Las cifras de tracking son referencias conceptuales, no valores CSS aprobados.
 
-**Pendiente:** nombre de marca, logotipo, nombres de habitaciones, pareja tipográfica final, licencias/archivos web y fallbacks reales para chino y ruso. El comparador asociado es [EXN-241](https://linear.app/exnaturalist/issue/EXN-241/lab-tipografia-comparador-de-todas-las-familias-propuestas-en-el-ppt); el estudio tipográfico disponible está en [prototipos/estudios/tipografia](../prototipos/estudios/tipografia/index.html).
+**Pendiente:** nombre de marca, logotipo, nombres de habitaciones, pareja tipográfica final, licencias/archivos web y fallbacks reales para chino y ruso. El comparador asociado es [EXN-241](https://linear.app/exnaturalist/issue/EXN-241/lab-tipografia-comparador-de-todas-las-familias-propuestas-en-el-ppt); el comparador tipográfico local se retiró al cerrar la fase exploratoria; el ticket de Linear conserva su contexto.
 
 ## Diapositiva 7 — secciones y recorridos
 
